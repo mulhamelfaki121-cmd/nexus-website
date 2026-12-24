@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:05.000 --> 00:00:16.032
+This is the guide to NEXUS Business and Retail. In the next few minutes we walk the whole way together: from the first run. to the first sale. to the shift close-out.
+
+2
+00:00:17.112 --> 00:00:32.200
+On the first run the program asks for the shop's name. the country. the manager's name and password. and the activity name the owner writes himself. The tax box stays empty unless the shop is registered. then we press set up and start.
+
+3
+00:00:33.280 --> 00:00:50.072
+When setup finishes the program shows the recovery key once. Print it or save it as a file. and keep it with the shop's papers. not on the machine itself. because it is the only way back in if the password is forgotten. It works with no internet.
+
+4
+00:00:51.152 --> 00:01:04.440
+The subscription screen shows the plan and its end date. the device fingerprint. and the activation code box. Before activation the program runs as a trial. and a strip at the top shows the days left.
+
+5
+00:01:05.520 --> 00:01:21.088
+Now the items. We add an item with its name. category. unit. selling price. cost and low-stock limit. and the code is generated when the field is left empty. Then the item appears in the list with its balance.
+
+6
+00:01:22.168 --> 00:01:33.848
+At the till we type the item's name or scan its barcode and it joins the cart. We set the quantity. choose the payment method. and type the amount handed over so the change appears.
+
+7
+00:01:34.928 --> 00:01:45.744
+Complete and print saves the invoice and prints the receipt at eighty millimetres: the shop's name. the invoice number. the date. the lines. the total. the amount paid and the change.
+
+8
+00:01:46.824 --> 00:02:01.480
+A shift opens with a cash float in the drawer. and at closing we type the cash counted. so the program works out the difference. The Z report gathers the opening float. sales by payment method. expected cash and the invoice count.
+
+9
+00:02:02.560 --> 00:02:16.232
+Backup takes a copy of the shop's data. plain or encrypted with a password. and the screen lists earlier copies with a download and a restore button. Restoring asks for confirmation before it touches the data.
+
+10
+00:02:17.312 --> 00:02:33.552
+And when the shop keeps a separate warehouse and showroom. the option is turned on in settings. Each place then shows its own balance. and a transfer moves a quantity from one place to another inside the shop and is saved in the transfer history with its number and time.
+
+11
+00:02:34.632 --> 00:02:48.736
+The users screen adds an account for each person with a role. and the role matrix shows what each role opens. At the end of the day the dashboard reads today's sales and profit. the state of the drawer. and what customers owe.
+
+12
+00:02:49.816 --> 00:02:58.880
+With that the shop is ready to work: setup. items. a sale. a shift close-out and a backup. NEXUS Technology.
