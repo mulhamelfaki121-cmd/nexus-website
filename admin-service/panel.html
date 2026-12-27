@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>لوحة إدارة الموقع — NEXUS TECHNOLOGY</title>
+<link rel="icon" href="https://nexus-technology.onrender.com/emblem.webp" />
+<link rel="stylesheet" href="https://nexus-technology.onrender.com/site.css" />
+<style>
+body{margin:0;background:#050B18;color:#EAF8FF;font-family:'Cairo','Inter',system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(5,11,24,.72);border-bottom:1px solid rgba(139,234,255,.18)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;letter-spacing:.14em;font-size:12px}
+.brand img{height:30px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:12px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;border:1px solid rgba(139,234,255,.25);color:#8BEAFF;background:rgba(139,234,255,.06);transition:.18s;text-decoration:none}
+.btn:hover{background:rgba(0,213,255,.16);color:#EAF8FF}
+.btn-primary{background:linear-gradient(135deg,#087CFF,#00D5FF);color:#04101F;border:none}
+.btn-danger{color:#FFB4B4;border-color:rgba(255,120,120,.35);background:rgba(255,80,80,.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{border-radius:20px;border:1px solid rgba(139,234,255,.18);background:rgba(7,26,53,.55);padding:20px;backdrop-filter:blur(16px)}
+h1{font-size:clamp(22px,3vw,30px);margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}
+p.lead{margin:0;color:#AFC7D8;font-size:14px;line-height:1.7}
+label{display:block;font-size:12px;font-weight:600;margin:0 0 6px;color:#AFC7D8}
+input[type=password],select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(139,234,255,.22);background:rgba(5,11,24,.55);color:inherit;font-size:14px;font-family:inherit;outline:none}
+input:focus,select:focus{border-color:rgba(0,213,255,.76);box-shadow:0 0 0 3px rgba(0,213,255,.16)}
+.hint{font-size:12px;color:#8FA9BC;line-height:1.6;margin:6px 0 0}
+.err{color:#FFB4B4;font-size:13px;min-height:18px;margin-top:8px}
+.ok{color:#7BF0C0;font-size:13px;margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:start;padding:9px 8px;border-bottom:1px solid rgba(139,234,255,.12);vertical-align:middle}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8FA9BC}
+td.name{font-weight:600;word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.bar{height:10px;border-radius:999px;background:rgba(139,234,255,.12);overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#087CFF,#00D5FF);transition:width .2s}
+.drop{border:1.5px dashed rgba(139,234,255,.32);border-radius:16px;padding:22px;text-align:center;font-size:14px;color:#AFC7D8;cursor:pointer}
+.drop.hot{border-color:#00D5FF;background:rgba(0,213,255,.08)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(0,213,255,.14);color:#8BEAFF;font-weight:600}
+section{margin:22px 0}
+.toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:50}
+.toast>div{background:#0B2A4A;border:1px solid rgba(139,234,255,.3);color:#EAF8FF;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.2s}
+.toast>div.show{opacity:1}
+</style></head><body>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="https://nexus-technology.onrender.com/"><img src="https://nexus-technology.onrender.com/emblem.webp" alt="NEXUS" /><span>NEXUS TECHNOLOGY</span></a>
+<div class="row"><button type="button" class="btn hidden" id="out">خروج</button></div>
+</div></header>
+<main class="wrap" style="padding-bottom:60px">
+
+<section id="view-login">
+<h1>لوحة إدارة الموقع</h1>
+<p class="lead">أدخل كلمة المرور لفتح اللوحة.</p>
+<div class="card" style="margin-top:16px;display:grid;gap:14px;max-width:420px">
+<div><label for="pass">كلمة المرور</label><input id="pass" type="password" autocomplete="current-password" /></div>
+<button type="button" class="btn btn-primary" id="go">فتح</button>
+<p class="err" id="err"></p>
+</div>
+</section>
+
+<section id="view-panel" class="hidden">
+<h1>لوحة إدارة الموقع</h1>
+<p class="lead">ارفع ملف التثبيت والتحديثات. الملف يدخل مجلد التحميل في المستودع، ويظهر في صفحة المنتج التي تختارها بعد دقيقة أو دقيقتين.</p>
+<p class="hint" id="who" style="margin-top:8px"></p>
+
+<div class="card" style="margin-top:16px">
+<h2>رفع ملف</h2>
+<div style="margin-bottom:12px">
+<label for="prod">الصفحة التي يظهر فيها الملف</label>
+<select id="prod">
+<option value="business-retail">NEXUS Business &amp; Retail</option>
+<option value="erp">NEXUS ERP</option>
+<option value="hotel">NEXUS Hotel</option>
+<option value="companies">NEXUS Companies</option>
+<option value="organization">NEXUS Organizations</option>
+<option value="">بدون صفحة</option>
+</select>
+</div>
+<div class="drop" id="drop" tabindex="0" role="button">اسحب الملف هنا أو اضغط للاختيار</div>
+<input id="file" type="file" class="hidden" />
+<p class="hint">الاسم كما هو يدخل مجلد التحميل. لو رفعت ملفاً بالاسم نفسه يحلّ محل القديم ويبقى رابط التحميل واحداً.</p>
+<div class="row" style="margin-top:12px"><button type="button" class="btn btn-primary" id="up" disabled>ارفع وانشر</button><span class="hint" id="upfile" style="margin:0"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<p class="ok" id="upok"></p>
+<p class="err" id="uperr"></p>
+</div>
+
+<div class="card" style="margin-top:16px">
+<div class="row" style="justify-content:space-between;margin-bottom:10px">
+<h2 style="margin:0">الملفات في مجلد التحميل</h2>
+<div class="row"><span class="pill" id="count">0</span><button type="button" class="btn" id="refresh">تحديث</button></div>
+</div>
+<div style="overflow-x:auto"><table><thead><tr><th>الملف</th><th>الحجم</th><th>البصمة</th><th>إجراءات</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">زر النسخ يعطيك الرابط العام للملف، وهو نفس الرابط الذي يعمل على الموقع.</p>
+<p class="err" id="err2"></p>
+</div>
+</section>
+</main>
+<div class="toast"><div id="toast"></div></div>
+<script>
+'use strict';
+var SITE = 'https://nexus-technology.onrender.com';
+var csrf = null, chosen = null, rows = [];
+function $(id) { return document.getElementById(id); }
+function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600); }
+function human(n) { if (n < 1024) return n + ' B'; if (n < 1048576) return (n / 1024).toFixed(1) + ' KB'; return (n / 1048576).toFixed(1) + ' MB'; }
+var MSG = {
+  no_token: 'لم يُضبط مفتاح المستودع في إعدادات الخدمة.', github_token_rejected: 'المفتاح مرفوض أو منتهٍ. استبدله في إعدادات الخدمة.',
+  github_token_forbidden: 'المفتاح لا يملك صلاحية الكتابة على المستودع.', no_password: 'لم تُضبط كلمة المرور في إعدادات الخدمة.',
+  bad_password: 'كلمة المرور غير صحيحة.', locked: 'محاولات كثيرة. انتظر ربع ساعة.', not_signed_in: 'انتهت الجلسة. أعد الدخول.',
+  too_large: 'الملف أكبر من حد الرفع.', server_error: 'خطأ في الخدمة. أعد المحاولة.'
+};
+function msg(code) { return MSG[code] || ('تعذّر إتمام الطلب: ' + code); }
+function api(path, opts) {
+  opts = opts || {}; opts.credentials = 'same-origin';
+  opts.headers = Object.assign({}, opts.headers || {});
+  if (csrf && opts.method && opts.method !== 'GET') opts.headers['X-CSRF'] = csrf;
+  return fetch(path, opts).then(function (r) {
+    return r.text().then(function (t) {
+      var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
+      if (!r.ok) { var c = (d && d.error) || ('http_' + r.status); if (r.status === 401 && c === 'not_signed_in') showLogin(); throw new Error(c); }
+      return d;
+    });
+  });
+}
+function showLogin() { csrf = null; $('view-login').classList.remove('hidden'); $('view-panel').classList.add('hidden'); $('out').classList.add('hidden'); }
+function showPanel() { $('view-login').classList.add('hidden'); $('view-panel').classList.remove('hidden'); $('out').classList.remove('hidden'); }
+
+$('go').onclick = function () {
+  $('err').textContent = '';
+  api('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('pass').value }) })
+    .then(function (d) { csrf = d.csrf; $('pass').value = ''; showPanel(); load(); })
+    .catch(function (e) { $('err').textContent = msg(e.message); });
+};
+$('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('go').click(); });
+$('out').onclick = function () { api('/api/logout', { method: 'POST' }).then(showLogin).catch(showLogin); };
+$('refresh').onclick = function () { load(); };
+
+function load() {
+  $('err2').textContent = '';
+  api('/api/state').then(function (d) {
+    csrf = d.csrf; rows = d.files || [];
+    $('who').textContent = 'المستودع: ' + d.repo + ' — الفرع: ' + d.branch;
+    paint();
+  }).catch(function (e) { $('err2').textContent = msg(e.message); });
+}
+function paint() {
+  var body = $('rows'); body.innerHTML = '';
+  $('count').textContent = rows.length;
+  if (!rows.length) { body.innerHTML = '<tr><td colspan="4" style="color:#8FA9BC">لا ملفات بعد.</td></tr>'; return; }
+  rows.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (f) {
+    var tr = document.createElement('tr');
+    var c0 = document.createElement('td'); c0.className = 'name mono'; c0.textContent = f.name;
+    var sel = document.createElement('select'); sel.style.marginTop = '6px'; sel.style.fontSize = '11px'; sel.style.padding = '3px 6px';
+    [['business-retail', 'NEXUS Business & Retail'], ['erp', 'NEXUS ERP'], ['hotel', 'NEXUS Hotel'], ['companies', 'NEXUS Companies'], ['organization', 'NEXUS Organizations'], ['', 'بدون صفحة']].forEach(function (o) {
+      var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
+    });
+    sel.value = f.product || '';
+    sel.onchange = function () {
+      api('/api/product', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: f.name, product: sel.value }) })
+        .then(function () { toast('حُفظت الصفحة.'); load(); }).catch(function (e) { $('err2').textContent = msg(e.message); });
+    };
+    c0.appendChild(sel);
+    var c1 = document.createElement('td'); c1.textContent = human(f.size);
+    var c2 = document.createElement('td'); c2.className = 'mono'; c2.textContent = f.sha;
+    var c3 = document.createElement('td'); c3.className = 'row';
+    var url = SITE + '/downloads/' + encodeURIComponent(f.name);
+    var a = document.createElement('a'); a.className = 'btn'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'فتح';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'نسخ الرابط';
+    b.onclick = function () { navigator.clipboard.writeText(url).then(function () { toast('تم نسخ الرابط'); }, function () { window.prompt('الرابط', url); }); };
+    var d = document.createElement('button'); d.type = 'button'; d.className = 'btn btn-danger'; d.textContent = 'حذف';
+    d.onclick = function () {
+      if (!confirm('أحذف هذا الملف من المستودع؟ سيختفي من الموقع بعد النشر.')) return;
+      api('/api/file?name=' + encodeURIComponent(f.name), { method: 'DELETE' }).then(function () { toast('حُذف الملف.'); load(); }).catch(function (e) { $('err2').textContent = msg(e.message); });
+    };
+    c3.appendChild(a); c3.appendChild(b); c3.appendChild(d);
+    tr.appendChild(c0); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3);
+    body.appendChild(tr);
+  });
+}
+function pick(f) { chosen = f; $('upfile').textContent = f ? f.name + ' — ' + human(f.size) : ''; $('up').disabled = !f; }
+$('drop').onclick = function () { $('file').click(); };
+$('drop').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') $('file').click(); });
+$('file').onchange = function () { pick($('file').files[0] || null); };
+['dragenter', 'dragover'].forEach(function (ev) { $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.add('hot'); }); });
+['dragleave', 'drop'].forEach(function (ev) { $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.remove('hot'); }); });
+$('drop').addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); });
+
+$('up').onclick = function () {
+  if (!chosen) return;
+  $('upok').textContent = ''; $('uperr').textContent = ''; $('up').disabled = true; $('bar').style.width = '0%';
+  var prod = $('prod').value;
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', '/api/upload?product=' + encodeURIComponent(prod));
+  xhr.setRequestHeader('X-CSRF', csrf);
+  xhr.setRequestHeader('X-Filename', encodeURIComponent(chosen.name));
+  xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+  xhr.upload.onprogress = function (ev) { if (ev.lengthComputable) $('bar').style.width = Math.round(ev.loaded / ev.total * 100) + '%'; };
+  xhr.onload = function () {
+    $('up').disabled = false;
+    if (xhr.status >= 200 && xhr.status < 300) {
+      $('bar').style.width = '100%';
+      $('upok').textContent = 'وصل الملف ونُشر. صار على الموقع بعد دقيقة أو دقيقتين: ' + SITE + '/downloads/' + encodeURIComponent(chosen.name);
+      pick(null); $('file').value = ''; load();
+    } else {
+      var c = 'server_error'; try { c = JSON.parse(xhr.responseText).error || c; } catch (e) {}
+      $('uperr').textContent = msg(c);
+    }
+  };
+  xhr.onerror = function () { $('up').disabled = false; $('uperr').textContent = msg('server_error'); };
+  xhr.send(chosen);
+};
+
+api('/api/state').then(function (d) { csrf = d.csrf; rows = d.files || []; $('who').textContent = 'المستودع: ' + d.repo + ' — الفرع: ' + d.branch; showPanel(); paint(); })
+  .catch(function () { showLogin(); });
+</script></body></html>

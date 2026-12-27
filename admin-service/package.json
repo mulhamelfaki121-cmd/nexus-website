@@ -1,0 +1,8 @@
+{
+  "name": "nexus-admin",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NEXUS site admin: password sign-in, uploads to the website repository",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" /><title>تهيئة لوحة الإدارة — NEXUS</title>
+<link rel="stylesheet" href="https://nexus-technology.onrender.com/site.css" />
+<style>
+body{margin:0;background:#050B18;color:#EAF8FF;font-family:'Cairo','Inter',system-ui,sans-serif;line-height:1.9}
+.wrap{max-width:820px;margin:0 auto;padding:36px 20px 70px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:26px 0 8px}
+code{background:rgba(139,234,255,.12);padding:2px 7px;border-radius:6px;font-size:13px}
+.card{border:1px solid rgba(139,234,255,.18);background:rgba(7,26,53,.55);border-radius:18px;padding:18px 20px;margin-top:12px}
+ol{padding-inline-start:22px}li{margin:8px 0}
+.muted{color:#AFC7D8;font-size:14px}
+</style></head><body><div class="wrap">
+<h1>تهيئة لوحة الإدارة</h1>
+<p class="muted">تُعدّ مرة واحدة في إعدادات الخدمة على Render. لا تُكتب أي كلمة مرور أو مفتاح داخل الصفحة أو المستودع.</p>
+
+<h2>١. المتغيّران المطلوبان</h2>
+<div class="card">
+<p><code>GITHUB_TOKEN</code> — مفتاح GitHub بصلاحية القراءة والكتابة على محتوى المستودع <code>nexus-website</code> وحده.</p>
+<p><code>ADMIN_PASSWORD</code> — كلمة المرور التي تفتح اللوحة. تُحفظ في إعدادات الخدمة، ولا تُعرض في أي صفحة.</p>
+<p class="muted">اختياري: <code>GH_OWNER</code> و<code>GH_REPO</code> و<code>GH_BRANCH</code> إن تغيّر المستودع أو الفرع.</p>
+</div>
+
+<h2>٢. أين تُضاف</h2>
+<div class="card">
+<ol>
+<li>افتح لوحة Render، ثم خدمة <code>nexus-admin</code>.</li>
+<li>من القائمة الجانبية اختر <code>Environment</code>.</li>
+<li>اضغط <code>Add Environment Variable</code>، واكتب الاسم <code>GITHUB_TOKEN</code>، وضع المفتاح في خانة القيمة، ثم <code>Save</code>.</li>
+<li>كرّر الخطوة نفسها مع <code>ADMIN_PASSWORD</code> وكلمة المرور التي تختارها.</li>
+<li>الخدمة تعيد النشر وحدها بعد الحفظ، وتصبح جاهزة بعد دقيقة.</li>
+</ol>
+</div>
+
+<h2>٣. إن ظهرت رسالة خطأ</h2>
+<div class="card">
+<p><code>no_token</code> — المتغيّر <code>GITHUB_TOKEN</code> غير مضبوط.</p>
+<p><code>github_token_rejected</code> — المفتاح مرفوض أو منتهٍ أو أُلغي؛ أنشئ مفتاحاً جديداً والصقه مكانه.</p>
+<p><code>no_password</code> — المتغيّر <code>ADMIN_PASSWORD</code> غير مضبوط.</p>
+<p class="muted">بعد التعديل احفظ ثم انتظر انتهاء إعادة النشر، ثم أعد تحميل اللوحة.</p>
+</div>
+<p class="muted" style="margin-top:26px">لا يوجد هنا أي مفتاح ولا كلمة مرور؛ الصفحة إرشاد فقط.</p>
+</div></body></html>
