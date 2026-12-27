@@ -229,7 +229,7 @@ const server = http.createServer(async (req, res) => {
         body: JSON.stringify({ message: 'Delete ' + name, sha: sha, branch: BRANCH })
       });
       if (!r.ok) { send(res, 502, { error: ghError(r) }); return; }
-      try { await writeManifest(await listFiles()); } catch (e) {}
+      try { const rows = (await listFiles()).filter((f) => f.name !== name); await writeManifest(rows); } catch (e) {}
       send(res, 200, { ok: true });
       return;
     }
