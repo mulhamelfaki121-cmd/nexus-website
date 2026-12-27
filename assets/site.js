@@ -83,7 +83,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
 
         'downloads.eyebrow': '06 / Downloads',
         'downloads.title': 'Downloads',
-        'downloads.sub': 'Installers will be published here product by product. Until then, contact us to arrange a demo or an installation.',
+        'downloads.sub': 'Download the installer directly. For the other systems, contact us to arrange a demo or an installation.',
         'downloads.comingSoon': 'Coming soon',
         'downloads.disabledNote': 'Download links are not published yet.',
 
@@ -227,7 +227,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
 
         'downloads.eyebrow': '06 / التنزيلات',
         'downloads.title': 'التنزيلات',
-        'downloads.sub': 'ستُنشر ملفات التنزيل هنا منتجاً منتجاً. وحتى ذلك الحين، تواصل معنا لترتيب عرض تجريبي أو تنصيب.',
+        'downloads.sub': 'حمّل ملف التثبيت مباشرة. وللأنظمة الأخرى تواصل معنا لترتيب عرض أو تثبيت.',
         'downloads.comingSoon': 'قريباً',
         'downloads.disabledNote': 'روابط التنزيل غير منشورة بعد.',
 
