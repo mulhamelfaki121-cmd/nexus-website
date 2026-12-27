@@ -682,7 +682,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         const grid = document.getElementById('downloads-grid');
         if (!grid) return;
         grid.innerHTML = PRODUCTS.map((product) => `
-          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-4" data-product="${downloadSlug(product.id)}">
             <div class="flex items-start gap-3">
               <div class="w-9 h-9 rounded-lg bg-electric/15 border border-iceblue/20 flex items-center justify-center text-cyanlux shrink-0">
                 <i data-lucide="${product.icon}" class="w-4 h-4"></i>
@@ -706,6 +706,37 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
           </div>
         `).join('');
         refreshIcons(grid);
+        hydrateDownloads(grid);
+      }
+
+      function downloadSlug(id) {
+        return id === 'retail' ? 'business-retail' : id;
+      }
+
+      function hydrateDownloads(grid) {
+        fetch('downloads/manifest.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (doc) {
+            var files = (doc && doc.files) || [];
+            if (!files.length) return;
+            grid.querySelectorAll('[data-product]').forEach(function (card) {
+              var slug = card.getAttribute('data-product');
+              var f = files.filter(function (x) { return (x.product || '') === slug; })[0];
+              if (!f) return;
+              var btn = card.querySelector('button[disabled]');
+              if (!btn) return;
+              var a = document.createElement('a');
+              a.href = 'downloads/' + encodeURIComponent(f.name);
+              a.setAttribute('download', f.name);
+              a.className = 'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold btn-primary';
+              a.setAttribute('aria-label', f.name);
+              a.innerHTML = '<i data-lucide="download" class="w-3.5 h-3.5"></i><span></span>';
+              a.querySelector('span').textContent = f.name + (f.size ? ' \u00b7 ' + (f.size / 1048576).toFixed(1) + ' MB' : '');
+              btn.replaceWith(a);
+              refreshIcons(card);
+            });
+          })
+          .catch(function () {});
       }
 
       function renderFooterProducts() {
