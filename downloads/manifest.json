@@ -1,4 +1,10 @@
 {
- "updated": "2026-12-27T20:43:08.053Z",
- "files": []
+ "updated": "2026-12-27T21:00:00.000Z",
+ "files": [
+  { "name": "NEXUS-business-retail-test.zip", "size": 33, "product": "business-retail" },
+  { "name": "NEXUS-erp-test.zip", "size": 29, "product": "erp" },
+  { "name": "NEXUS-hotel-test.zip", "size": 31, "product": "hotel" },
+  { "name": "NEXUS-companies-test.zip", "size": 35, "product": "companies" },
+  { "name": "NEXUS-organization-test.zip", "size": 39, "product": "organization" }
+ ]
 }
