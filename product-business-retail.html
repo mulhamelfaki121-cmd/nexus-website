@@ -309,7 +309,7 @@ function renderProgram() {
   fetch('downloads/manifest.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (doc) {
-      var files = (doc && Array.isArray(doc.files)) ? doc.files : [];
+      var files = ((doc && Array.isArray(doc.files)) ? doc.files : []).filter(function (f) { return (f.product || '') === 'business-retail'; });
       if (!files.length) { sec.classList.add('pg-hidden'); return; }
       box.innerHTML = '';
       files.forEach(function (f) {

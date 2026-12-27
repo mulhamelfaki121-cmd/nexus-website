@@ -123,6 +123,17 @@ html[data-theme="light"] .link{color:#0A5FB8}
 
     <div class="card" style="margin-top:16px">
       <h2 data-i18n="uploadTitle">رفع ملف</h2>
+      <div style="margin-bottom:12px">
+        <label for="up-product" data-i18n="productLabel">الصفحة التي يظهر فيها الملف</label>
+        <select id="up-product">
+          <option value="business-retail">NEXUS Business &amp; Retail</option>
+          <option value="erp">NEXUS ERP</option>
+          <option value="hotel">NEXUS Hotel</option>
+          <option value="companies">NEXUS Companies</option>
+          <option value="organization">NEXUS Organizations</option>
+          <option value="" data-i18n="noProduct">بدون صفحة</option>
+        </select>
+      </div>
       <div class="drop" id="drop" tabindex="0" role="button" data-i18n="dropText">اسحب الملف هنا أو اضغط للاختيار</div>
       <input id="file" type="file" class="hidden" />
       <p class="hint" data-i18n="uploadHint">الاسم كما هو يدخل مجلد التحميل. لو رفعت ملفاً بالاسم نفسه يحلّ محل القديم ويبقى رابط التحميل واحداً.</p>
@@ -171,7 +182,7 @@ const I18N = {
     resetDevice: 'نسيت كلمة المرور — إعادة تهيئة هذا المتصفح',
     panelTitle: 'لوحة إدارة الموقع',
     panelLead: 'ترفع هنا ملف التثبيت والتحديثات. الملف يدخل مجلد التحميل في المستودع، وينشر الموقع نفسه تلقائياً بعد دقيقة أو دقيقتين.',
-    uploadTitle: 'رفع ملف', dropText: 'اسحب الملف هنا أو اضغط للاختيار',
+    uploadTitle: 'رفع ملف', productLabel: 'الصفحة التي يظهر فيها الملف', noProduct: 'بدون صفحة', productSaved: 'حُفظت الصفحة.', dropText: 'اسحب الملف هنا أو اضغط للاختيار',
     uploadHint: 'الاسم كما هو يدخل مجلد التحميل. لو رفعت ملفاً بالاسم نفسه يحلّ محل القديم ويبقى رابط التحميل واحداً.',
     uploadBtn: 'ارفع وانشر', encoding: 'جارٍ تجهيز الملف…', uploading: 'جارٍ الرفع…',
     filesTitle: 'الملفات في مجلد التحميل', refresh: 'تحديث',
@@ -210,7 +221,7 @@ const I18N = {
     resetDevice: 'Forgot the password — set up this browser again',
     panelTitle: 'Site admin panel',
     panelLead: 'Upload the installer and updates here. The file goes into the repository download folder and the site publishes itself a minute or two later.',
-    uploadTitle: 'Upload a file', dropText: 'Drop the file here or click to choose',
+    uploadTitle: 'Upload a file', productLabel: 'Page the file appears on', noProduct: 'No page', productSaved: 'Page saved.', dropText: 'Drop the file here or click to choose',
     uploadHint: 'The name goes into the download folder as it is. Uploading a file with the same name replaces the old one and the download link stays the same.',
     uploadBtn: 'Upload and publish', encoding: 'Preparing the file…', uploading: 'Uploading…',
     filesTitle: 'Files in the download folder', refresh: 'Refresh',
@@ -280,7 +291,9 @@ async function listFiles(tries) {
     throw e;
   }
 }
+let currentRows = [];
 function renderFiles(rows) {
+  currentRows = rows;
   const body = $('files-body'); body.innerHTML = '';
   $('files-count').textContent = rows.length;
   if (!rows.length) { body.innerHTML = '<tr><td colspan="4" style="color:#8FA9BC">' + t('empty') + '</td></tr>'; return; }
@@ -289,6 +302,18 @@ function renderFiles(rows) {
     const url = fileUrl(f.name);
     tr.innerHTML = '<td class="name mono"></td><td></td><td></td><td class="row"></td>';
     tr.children[0].textContent = f.name;
+    const prod = document.createElement('select');
+    prod.style.marginTop = '6px';
+    prod.style.fontSize = '11px';
+    prod.style.padding = '3px 6px';
+    [['business-retail', 'NEXUS Business & Retail'], ['erp', 'NEXUS ERP'], ['hotel', 'NEXUS Hotel'], ['companies', 'NEXUS Companies'], ['organization', 'NEXUS Organizations'], ['', t('noProduct')]]
+      .forEach(([v, label]) => { const o = document.createElement('option'); o.value = v; o.textContent = label; prod.appendChild(o); });
+    prod.value = currentProductOf(f.name);
+    prod.onchange = async () => {
+      try { await writeManifest(currentRows, { name: f.name, product: prod.value }); toast(t('productSaved')); }
+      catch (e) { $('files-err').textContent = e.message; }
+    };
+    tr.children[0].appendChild(prod);
     tr.children[1].textContent = human(f.size);
     tr.children[2].textContent = (f.sha || '').slice(0, 8);
     const a1 = document.createElement('a'); a1.className = 'btn'; a1.href = url; a1.target = '_blank'; a1.rel = 'noopener'; a1.textContent = t('open');
@@ -304,9 +329,17 @@ function renderFiles(rows) {
     body.appendChild(tr);
   });
 }
+let productMap = {};
+function currentProductOf(name) { return productMap[name] || ''; }
 async function loadFiles() {
   $('files-err').textContent = '';
-  try { renderFiles(await listFiles()); } catch (e) { $('files-err').textContent = e.message; }
+  try {
+    const rows = await listFiles();
+    const man = await readManifest();
+    productMap = {};
+    ((man && man.files) || []).forEach((f) => { if (f && f.name) productMap[f.name] = f.product || ''; });
+    renderFiles(rows);
+  } catch (e) { $('files-err').textContent = e.message; }
 }
 async function existingSha(name) {
   try { const r = await api(repoPath() + '/contents/downloads/' + encodeURIComponent(name) + '?ref=' + encodeURIComponent(state.branch)); return r && r.sha ? r.sha : null; }
@@ -327,8 +360,19 @@ function putFile(name, base64, message, sha, onProgress) {
     xhr.send(JSON.stringify(Object.assign({ message: message, content: base64, branch: state.branch }, sha ? { sha: sha } : {})));
   });
 }
-async function writeManifest(rows) {
-  const keep = rows.filter((f) => /\.(exe|msi|zip)$/i.test(f.name)).map((f) => ({ name: f.name, size: f.size }));
+async function readManifest() {
+  try {
+    const r = await api(repoPath() + '/contents/downloads/manifest.json?ref=' + encodeURIComponent(state.branch), { cache: 'no-store' });
+    return JSON.parse(decodeURIComponent(escape(atob((r.content || '').replace(/\s/g, '')))));
+  } catch (e) { return null; }
+}
+async function writeManifest(rows, assign) {
+  const prev = await readManifest();
+  const map = {};
+  ((prev && prev.files) || []).forEach((f) => { if (f && f.name) map[f.name] = f.product || ''; });
+  if (assign && assign.name) map[assign.name] = assign.product || '';
+  const keep = rows.filter((f) => /\.(exe|msi|zip)$/i.test(f.name))
+    .map((f) => ({ name: f.name, size: f.size, product: map[f.name] || '' }));
   const doc = { updated: new Date().toISOString(), files: keep };
   const json = JSON.stringify(doc, null, 1) + '\n';
   const sha = await existingSha('manifest.json');
@@ -441,7 +485,7 @@ $('up-go').addEventListener('click', async () => {
     let rows = await listFiles();
     if (!rows.some((f) => f.name === chosen.name)) { await new Promise((r) => setTimeout(r, 1500)); rows = await listFiles(); }
     renderFiles(rows);
-    try { await writeManifest(rows); ok.textContent += ' ' + t('okManifest'); } catch (e) {}
+    try { await writeManifest(rows, { name: chosen.name, product: $('up-product').value }); ok.textContent += ' ' + t('okManifest'); } catch (e) {}
     pickFile(null); $('file').value = '';
   } catch (e) { err.textContent = e.message || t('errEmpty'); }
   finally { $('up-go').disabled = !chosen; $('up-file').textContent = chosen ? chosen.name : ''; }

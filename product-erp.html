@@ -234,6 +234,12 @@ html[data-theme="light"] .pg-brand { padding:4px 8px; overflow:hidden; border:1p
     </div>
   </section>
 
+  <section id="program" class="pg-hidden" style="padding:26px 0">
+    <h2 class="pg-h2" id="program-title"></h2>
+    <p class="pg-muted" id="program-lead" style="margin-top:8px"></p>
+    <div class="pg-card pg-guide" id="program-list" style="margin-top:18px"></div>
+  </section>
+
   <section style="padding:26px 0">
     <h2 class="pg-h2" data-i18n="contact.title">Talk to us</h2>
     <p class="pg-muted" style="margin-top:8px" data-i18n="contact.lead"></p>
@@ -613,6 +619,57 @@ refreshIcons();
   }, true);
 })();
 
+</script>
+<script>
+/* Program download for this product, read from downloads/manifest.json */
+(function () {
+  var SLUG = 'erp';
+  var TXT = {
+    en: { title: 'Download the program', lead: 'Install it on the computer. This is the current release.', dl: 'Download' },
+    ar: { title: 'تحميل البرنامج', lead: 'ثبّته على الجهاز. هذا هو الإصدار الحالي.', dl: 'تحميل' }
+  };
+  function lang() { return document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en'; }
+  function paint() {
+    var sec = document.getElementById('program');
+    var box = document.getElementById('program-list');
+    if (!sec || !box) return;
+    var tx = TXT[lang()];
+    document.getElementById('program-title').textContent = tx.title;
+    document.getElementById('program-lead').textContent = tx.lead;
+    fetch('downloads/manifest.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (doc) {
+        var files = ((doc && doc.files) || []).filter(function (f) { return (f.product || '') === SLUG; });
+        if (!files.length) { sec.classList.add('pg-hidden'); box.innerHTML = ''; return; }
+        box.innerHTML = '';
+        files.forEach(function (f) {
+          var row = document.createElement('div');
+          row.className = 'pg-guide-row';
+          var label = document.createElement('span');
+          label.textContent = f.name;
+          var meta = document.createElement('span');
+          meta.className = 'pg-muted';
+          meta.style.fontSize = '12px';
+          meta.style.marginInlineStart = 'auto';
+          meta.textContent = f.size ? (f.size / 1048576).toFixed(1) + ' MB' : '';
+          var a = document.createElement('a');
+          a.className = 'pg-btn pg-primary';
+          a.href = 'downloads/' + encodeURIComponent(f.name);
+          a.setAttribute('download', f.name);
+          a.textContent = tx.dl;
+          row.appendChild(label); row.appendChild(meta); row.appendChild(a);
+          box.appendChild(row);
+        });
+        sec.classList.remove('pg-hidden');
+      })
+      .catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
+  new MutationObserver(function () {
+    if (lang() !== paint._last) { paint._last = lang(); paint(); }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  paint._last = lang();
+})();
 </script>
 </body>
 </html>
