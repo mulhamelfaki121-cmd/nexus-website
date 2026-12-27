@@ -1,5 +1,6 @@
+*{box-sizing:border-box}
 
-body{margin:0;background:#050B18;color:#EAF8FF;font-family:'Cairo','Inter',system-ui,sans-serif;min-height:100vh}
+body{margin:0;overflow-x:hidden;background:#050B18;color:#EAF8FF;font-family:'Cairo','Inter',system-ui,sans-serif;min-height:100vh}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
 .nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(5,11,24,.72);border-bottom:1px solid rgba(139,234,255,.18)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
@@ -10,11 +11,11 @@ body{margin:0;background:#050B18;color:#EAF8FF;font-family:'Cairo','Inter',syste
 .btn-primary{background:linear-gradient(135deg,#087CFF,#00D5FF);color:#04101F;border:none}
 .btn-danger{color:#FFB4B4;border-color:rgba(255,120,120,.35);background:rgba(255,80,80,.08)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.card{border-radius:20px;border:1px solid rgba(139,234,255,.18);background:rgba(7,26,53,.55);padding:20px;backdrop-filter:blur(16px)}
+.card{width:100%;max-width:100%;border-radius:20px;border:1px solid rgba(139,234,255,.18);background:rgba(7,26,53,.55);padding:20px;backdrop-filter:blur(16px)}
 h1{font-size:clamp(22px,3vw,30px);margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}
 p.lead{margin:0;color:#AFC7D8;font-size:14px;line-height:1.7}
 label{display:block;font-size:12px;font-weight:600;margin:0 0 6px;color:#AFC7D8}
-input[type=password],select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(139,234,255,.22);background:rgba(5,11,24,.55);color:inherit;font-size:14px;font-family:inherit;outline:none}
+input[type=password],select{width:100%;max-width:100%;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid rgba(139,234,255,.22);background:rgba(5,11,24,.55);color:inherit;font-size:14px;font-family:inherit;outline:none}
 input:focus,select:focus{border-color:rgba(0,213,255,.76);box-shadow:0 0 0 3px rgba(0,213,255,.16)}
 .hint{font-size:12px;color:#8FA9BC;line-height:1.6;margin:6px 0 0}
 .err{color:#FFB4B4;font-size:13px;min-height:18px;margin-top:8px}
@@ -35,3 +36,5 @@ section{margin:22px 0}
 .toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:50}
 .toast>div{background:#0B2A4A;border:1px solid rgba(139,234,255,.3);color:#EAF8FF;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.2s}
 .toast>div.show{opacity:1}
+
+@media (max-width:420px){.wrap{padding:0 14px}.card{padding:16px}.nav-in{padding:8px 0}.brand span{display:none}}

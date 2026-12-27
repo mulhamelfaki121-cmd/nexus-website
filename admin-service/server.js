@@ -133,6 +133,7 @@ function clientIp(req) {
 const PAGE = fs.readFileSync(path.join(__dirname, 'panel.html'), 'utf8');
 const PANEL_CSS = fs.readFileSync(path.join(__dirname, 'panel.css'), 'utf8');
 const PANEL_JS = fs.readFileSync(path.join(__dirname, 'panel.js'), 'utf8');
+const EMBLEM = fs.readFileSync(path.join(__dirname, 'emblem.webp'));
 const SITE = 'https://nexus-technology.onrender.com';
 const SECURITY = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
@@ -149,6 +150,7 @@ const server = http.createServer(async (req, res) => {
   const p = url.pathname;
   try {
     if (req.method === 'GET' && (p === '/' || p === '/index.html')) { send(res, 200, PAGE, { 'Content-Type': 'text/html; charset=utf-8' }); return; }
+    if (req.method === 'GET' && (p === '/emblem.webp' || p === '/favicon.ico')) { send(res, 200, EMBLEM, { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400' }); return; }
     if (req.method === 'GET' && p === '/panel.css') { send(res, 200, PANEL_CSS, { 'Content-Type': 'text/css; charset=utf-8' }); return; }
     if (req.method === 'GET' && p === '/panel.js') { send(res, 200, PANEL_JS, { 'Content-Type': 'application/javascript; charset=utf-8' }); return; }
     if (req.method === 'GET' && p === '/setup') { send(res, 200, SETUP, { 'Content-Type': 'text/html; charset=utf-8' }); return; }
