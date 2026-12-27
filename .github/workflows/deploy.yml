@@ -1,0 +1,12 @@
+name: Publish the site
+on:
+  push:
+    branches: [main]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Render to publish the latest commit
+        run: curl -fsS -X POST "$RENDER_HOOK"
+        env:
+          RENDER_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
