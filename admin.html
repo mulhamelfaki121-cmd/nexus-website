@@ -247,13 +247,17 @@ const I18N = {
   }
 };
 const KEY = 'nexus-admin-v1';
-const SESS = 'nexus-admin-open';
+const SESS = 'nexus-admin-open-until';
+const IDLE_MS = 24 * 60 * 60 * 1000;
 const $ = (id) => document.getElementById(id);
 const lang = () => (document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en');
 const t = (k) => (I18N[lang()][k] || I18N.en[k] || k);
 const fmt = (k, v) => t(k).replace(/\{(\w+)\}/g, (_, n) => v[n] != null ? v[n] : '');
 let state = null;
 
+function markOpen() { try { localStorage.setItem(SESS, String(Date.now() + IDLE_MS)); } catch (e) {} }
+function isOpen() { try { return Number(localStorage.getItem(SESS) || 0) > Date.now(); } catch (e) { return false; } }
+function closeOpen() { try { localStorage.removeItem(SESS); } catch (e) {} }
 function readState() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
 function writeState(s) { localStorage.setItem(KEY, JSON.stringify(s)); state = s; }
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2600); }
@@ -426,7 +430,7 @@ $('s-save').addEventListener('click', async () => {
     const iter = 210000;
     const hash = await pbkdf(p1, salt, iter);
     writeState({ salt: salt, hash: hash, iter: iter, token: token, owner: owner, repo: repo, branch: branch, login: who.login });
-    sessionStorage.setItem(SESS, '1');
+    markOpen();
     $('s-pass').value = ''; $('s-pass2').value = ''; $('s-token').value = '';
     openPanel();
   } catch (e) { err.textContent = e.message || t('errToken'); }
@@ -439,15 +443,15 @@ $('l-go').addEventListener('click', async () => {
   try {
     const h = await pbkdf(pass, state.salt, state.iter);
     if (h !== state.hash) { err.textContent = t('errWrongPass'); return; }
-    sessionStorage.setItem(SESS, '1');
+    markOpen();
     $('l-pass').value = '';
     openPanel();
   } catch (e) { err.textContent = t('errWrongPass'); }
 });
 $('l-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('l-go').click(); });
-$('l-reset').addEventListener('click', () => { if (confirm(t('resetDevice'))) { localStorage.removeItem(KEY); state = null; show('view-setup'); } });
-$('lock-btn').addEventListener('click', () => { sessionStorage.removeItem(SESS); show('view-lock'); });
-$('wipe').addEventListener('click', () => { if (confirm(t('wipe'))) { localStorage.removeItem(KEY); sessionStorage.removeItem(SESS); state = null; show('view-setup'); } });
+$('l-reset').addEventListener('click', () => { if (confirm(t('resetDevice'))) { localStorage.removeItem(KEY); closeOpen(); state = null; show('view-setup'); } });
+$('lock-btn').addEventListener('click', () => { closeOpen(); show('view-lock'); });
+$('wipe').addEventListener('click', () => { if (confirm(t('wipe'))) { localStorage.removeItem(KEY); closeOpen(); state = null; show('view-setup'); } });
 $('refresh').addEventListener('click', loadFiles);
 $('lang-btn').addEventListener('click', () => applyLang(lang() === 'ar' ? 'en' : 'ar'));
 $('theme-btn').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
@@ -498,7 +502,8 @@ function openPanel() { show('view-panel'); renderWho(); loadFiles(); }
   state = readState();
   if (!state) { show('view-setup'); applyLang(lang()); return; }
   applyLang(lang());
-  if (sessionStorage.getItem(SESS) === '1') openPanel(); else show('view-lock');
+  if (isOpen()) openPanel(); else show('view-lock');
+  ['click', 'keydown'].forEach((ev) => document.addEventListener(ev, () => { if (!$('view-panel').classList.contains('hidden')) markOpen(); }, { passive: true }));
 })();
 </script>
 </body>
