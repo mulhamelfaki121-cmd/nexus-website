@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-27T21:51:52.782Z",
+ "updated": "2026-12-27T21:51:57.503Z",
  "files": [
-  {
-   "name": "NEXUS-deltest2.zip",
-   "size": 2,
-   "product": "organization",
-   "sha256": "3bb2abb69ebb27fbfe63c7639624c6ec5e331b841a5bc8c3ebc10b9285e90877"
-  },
   {
    "name": "NEXUS_Lite_Setup.exe",
    "size": 41550577,
