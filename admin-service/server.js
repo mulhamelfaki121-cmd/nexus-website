@@ -102,13 +102,19 @@ async function writeManifest(rows, assign) {
   const map = {};
   ((prev && prev.files) || []).forEach((f) => { if (f && f.name) map[f.name] = f.product || ''; });
   if (assign && assign.name) map[assign.name] = PRODUCTS.indexOf(assign.product) >= 0 ? assign.product : '';
-  const files = rows.filter((f) => /\.(exe|msi|zip)$/i.test(f.name)).map((f) => ({ name: f.name, size: f.size, product: map[f.name] || '' }));
+  const files = rows.filter((f) => /\.(exe|msi|zip)$/i.test(f.name)).map((f) => {
+    const prevEntry = prev && (prev.files || []).find((x) => x && x.name === f.name) || {};
+    const entry = { name: f.name, size: f.size, product: map[f.name] || '' };
+    const sha = (assign && assign.name === f.name && assign.sha256) ? assign.sha256 : (prevEntry.sha256 || '');
+    if (sha) entry.sha256 = sha;
+    return entry;
+  });
   const doc = { updated: new Date().toISOString(), files: files };
   await putFile('manifest.json', Buffer.from(JSON.stringify(doc, null, 1) + '\n').toString('base64'), 'Update the download list', await existingSha('manifest.json'));
   return doc;
 }
 function send(res, code, body, headers) {
-  const h = Object.assign({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, headers || {});
+  const h = Object.assign({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, SECURITY, headers || {});
   res.writeHead(code, h);
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
@@ -125,6 +131,17 @@ function clientIp(req) {
   return (f ? String(f).split(',')[0].trim() : (req.socket.remoteAddress || '')).slice(0, 60);
 }
 const PAGE = fs.readFileSync(path.join(__dirname, 'panel.html'), 'utf8');
+const PANEL_CSS = fs.readFileSync(path.join(__dirname, 'panel.css'), 'utf8');
+const PANEL_JS = fs.readFileSync(path.join(__dirname, 'panel.js'), 'utf8');
+const SITE = 'https://nexus-technology.onrender.com';
+const SECURITY = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' " + SITE + "; img-src 'self' " + SITE + " data:; font-src 'self' " + SITE + " data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+};
 const SETUP = fs.readFileSync(path.join(__dirname, 'setup.html'), 'utf8');
 
 const server = http.createServer(async (req, res) => {
@@ -132,6 +149,8 @@ const server = http.createServer(async (req, res) => {
   const p = url.pathname;
   try {
     if (req.method === 'GET' && (p === '/' || p === '/index.html')) { send(res, 200, PAGE, { 'Content-Type': 'text/html; charset=utf-8' }); return; }
+    if (req.method === 'GET' && p === '/panel.css') { send(res, 200, PANEL_CSS, { 'Content-Type': 'text/css; charset=utf-8' }); return; }
+    if (req.method === 'GET' && p === '/panel.js') { send(res, 200, PANEL_JS, { 'Content-Type': 'application/javascript; charset=utf-8' }); return; }
     if (req.method === 'GET' && p === '/setup') { send(res, 200, SETUP, { 'Content-Type': 'text/html; charset=utf-8' }); return; }
     if (req.method === 'GET' && p === '/health') { send(res, 200, { ok: true, token: TOKEN ? 'set' : 'missing', password: PASSWORD ? 'set' : 'missing' }); return; }
 
@@ -177,12 +196,13 @@ const server = http.createServer(async (req, res) => {
       const product = String(url.searchParams.get('product') || '');
       if (!name || /[\/\\]/.test(name)) { send(res, 400, { error: 'bad_name' }); return; }
       const buf = await readBody(req);
+      const digest = crypto.createHash('sha256').update(buf).digest('hex');
       if (!buf.length) { send(res, 400, { error: 'empty' }); return; }
       const sha = await existingSha(name);
       await putFile(name, buf.toString('base64'), 'Upload ' + name, sha);
       const rows = await listFiles();
-      const doc = await writeManifest(rows, { name: name, product: product });
-      send(res, 200, { ok: true, name: name, bytes: buf.length, manifest: doc });
+      const doc = await writeManifest(rows, { name: name, product: product, sha256: digest });
+      send(res, 200, { ok: true, name: name, bytes: buf.length, sha256: digest, manifest: doc });
       return;
     }
 
