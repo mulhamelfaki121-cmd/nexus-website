@@ -36,6 +36,16 @@ function renderProgram() {
         row.className = 'pg-guide-row';
         var label = document.createElement('span');
         label.textContent = f.name;
+        if (f.sha256) {
+          var hs = document.createElement('span');
+          hs.style.display = 'block';
+          hs.style.fontSize = '11px';
+          hs.style.fontFamily = 'ui-monospace,Menlo,Consolas,monospace';
+          hs.style.wordBreak = 'break-all';
+          hs.style.color = '#8FA9BC';
+          hs.textContent = 'SHA-256: ' + f.sha256;
+          label.appendChild(hs);
+        }
         var meta = document.createElement('span');
         meta.className = 'pg-muted';
         meta.style.fontSize = '12px';
