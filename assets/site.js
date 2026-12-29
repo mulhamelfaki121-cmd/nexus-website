@@ -33,7 +33,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'toast.themeDark': 'Dark mode enabled.',
         'nav.langAria': 'Switch to Arabic',
 
-        'hero.pill': 'Glass Meets Digital · Business Systems',
+        'hero.pill': 'Your partner in success · Business Systems',
         'hero.title1': 'BUILDING THE',
         'hero.title2': 'DIGITAL FUTURE',
         'hero.sub': 'Your intelligent partner in running your business… built to drive your success.',
@@ -141,7 +141,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'footer.whatsapp': 'WhatsApp',
         'footer.rights': 'ROOT Softwares — All Rights Reserved.',
         'footer.designed': 'Designed by ROOT SOFTWARES',
-        'footer.tagline': 'Glass Meets Digital',
+        'footer.tagline': 'Your partner in success',
         'footer.top': 'Back to Top',
 
         'toast.motionOff': 'Cinematic motion reduced.',
@@ -177,7 +177,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'toast.themeDark': 'تم تشغيل الوضع الداكن.',
         'nav.langAria': 'التبديل إلى الإنجليزية',
 
-        'hero.pill': 'الزجاج يلتقي بالتقنية · أنظمة أعمال',
+        'hero.pill': 'شريكك في النجاح · أنظمة أعمال',
         'hero.title1': 'نبني',
         'hero.title2': 'المستقبل الرقمي',
         'hero.sub': 'شريكك الذكي في إدارة أعمالك… صُممت لتقود نجاحك.',
@@ -285,7 +285,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'footer.whatsapp': 'واتساب',
         'footer.rights': 'ROOT Softwares — جميع الحقوق محفوظة.',
         'footer.designed': 'تصميم ROOT SOFTWARES',
-        'footer.tagline': 'الزجاج يلتقي بالتقنية',
+        'footer.tagline': 'شريكك في النجاح',
         'footer.top': 'إلى الأعلى',
 
         'toast.motionOff': 'تم تقليل الحركة.',
