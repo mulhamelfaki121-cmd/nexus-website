@@ -1197,9 +1197,6 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         try { stored = localStorage.getItem(STORE_KEY) || 'en'; } catch (e) { stored = 'en'; }
         setLang(stored, { persist: false });
 
-        const yearEl = document.getElementById('copyright-year');
-        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
         initCosmos();
         applyMotionState();
         onScroll();
