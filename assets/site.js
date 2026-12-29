@@ -38,13 +38,13 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'hero.title2': 'DIGITAL FUTURE',
         'hero.sub': 'Your intelligent partner in running your business… built to drive your success.',
         'hero.cta1': 'Explore Our Products',
-        'hero.cta2': 'About ROOT Softwares',
+        'hero.cta2': 'Explore Nexus Products',
         'hero.chip1': 'ERP & Enterprise Core',
         'hero.chip2': 'Intelligent Automation',
         'hero.chip3': 'Scalable Architecture',
         'hero.bubble': 'Welcome to ROOT Softwares',
         'products.details': 'Product details',
-        'hero.online': 'ONLINE',
+        'hero.online': 'Online',
         'hero.tp1label': 'Architecture',
         'hero.tp1value': 'Unified Systems',
         'hero.tp2label': 'Intelligence',
@@ -54,14 +54,15 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'about.eyebrow': '02 / About ROOT Softwares',
         'about.title1': 'Technology With Purpose.',
         'about.title2': 'Innovation Without Limits.',
-        'about.p1': 'ROOT Softwares is a technology company dedicated to developing intelligent software, integrated business systems, and scalable digital solutions engineered for long-term resilience.',
+        'about.family': 'Nexus is the family of business management systems built by ROOT Softwares.',
+        'about.p1': 'ROOT Softwares is a technology company that builds offline-first business systems for retail, hotels, clinics, schools and pharmacies.',
         'about.p2': 'By uniting careful architecture with modern engineering, we help organizations unify operations, automate complex workflows, and move confidently into the digital future.',
         'about.calloutTitle': 'Clarity Meets Precision',
         'about.calloutBody': 'Every system is architected for visibility, dependability, and steady evolution as your business grows.',
 
         'solutions.eyebrow': '03 / Our Solutions',
         'solutions.title': 'Interconnected Business Solutions',
-        'solutions.sub': 'Select any solution node below to see how it connects within the broader ROOT Softwares digital architecture.',
+        'solutions.sub': 'Select any solution node below to see how it connects within the broader Nexus architecture.',
         'solutions.inspect': 'Inspect Node',
         'solutions.inspecting': 'Inspecting Architecture',
 
@@ -74,7 +75,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
 
         'products.eyebrow': '05 / Products',
         'products.title': 'Our Products',
-        'products.sub': "NEXUS is the family of business systems from ROOT Softwares. Four of the five products come in three editions; choose the one that matches your work.",
+        'products.sub': "Four of the five products come in three editions; choose the one that matches your work.",
         'products.ctaText': 'Not sure which product fits your business? Tell us what you do and we will point you to the right one.',
         'products.cta': 'Talk to ROOT Softwares',
         'products.tierLite': 'Lite',
@@ -88,13 +89,13 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'downloads.disabledNote': 'Download links are not published yet.',
 
         'tech.eyebrow': '07 / Technology & Innovation',
-        'tech.title': 'Inside the ROOT Softwares Digital Core',
+        'tech.title': 'Inside Nexus',
         'tech.sub': 'Explore the eight foundational capabilities powering our software architecture, cloud infrastructure, and intelligent systems.',
         'tech.core': 'CORE CAPABILITY',
 
         'sectors.eyebrow': '08 / Sectors',
         'sectors.title': 'Built For The Way You Work',
-        'sectors.sub': 'Each product in the NEXUS family is shaped around a sector: the same core, arranged for the work that sector actually does every day.',
+        'sectors.sub': 'Each product in the Nexus family is shaped around a sector: the same core, arranged for the work that sector actually does every day.',
 
         'why.eyebrow': '09 / Why ROOT Softwares',
         'why.title': 'Engineered for Trust, Clarity & Scale',
@@ -106,8 +107,8 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'contact.sub': "Have an idea, a challenge, or a business that needs a smarter digital future? Let's create something powerful together.",
         'contact.channels': 'Direct Channels',
         'contact.replyTag': 'We reply',
-        'contact.emailLabel': 'Official Email',
-        'contact.phoneLabel': 'Telephone',
+        'contact.emailLabel': 'Email ROOT Softwares',
+        'contact.phoneLabel': 'Call ROOT Softwares',
         'contact.waLabel': 'WhatsApp',
         'contact.waValue': 'Message us on WhatsApp',
 
@@ -182,7 +183,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'hero.title2': 'المستقبل الرقمي',
         'hero.sub': 'شريكك الذكي في إدارة أعمالك… صُممت لتقود نجاحك.',
         'hero.cta1': 'استعرض منتجاتنا',
-        'hero.cta2': 'عن ROOT Softwares',
+        'hero.cta2': 'استكشف منتجات Nexus',
         'hero.chip1': 'ERP وإدارة مؤسسية',
         'hero.chip2': 'أتمتة ذكية',
         'hero.chip3': 'بنية قابلة للتوسّع',
@@ -198,14 +199,15 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'about.eyebrow': '02 / عن ROOT Softwares',
         'about.title1': 'تقنية بهدف.',
         'about.title2': 'ابتكار بلا حدود.',
-        'about.p1': 'ROOT Softwares شركة تقنية تعمل على تطوير برمجيات ذكية وأنظمة أعمال متكاملة وحلول رقمية قابلة للتوسّع، مبنية لتبقى معكم على المدى الطويل.',
+        'about.family': '«Nexus» هي عائلة أنظمة إدارة الأعمال، من تطوير ROOT Softwares.',
+        'about.p1': 'ROOT Softwares شركة تقنية تطوّر أنظمة إدارة أعمال تعمل دون اتصال بالإنترنت لقطاعات التجزئة والفنادق والعيادات والمدارس والصيدليات.',
         'about.p2': 'بجمعنا بين هندسة مدروسة وتقنيات حديثة، نساعد المؤسسات على توحيد عملياتها وأتمتة إجراءاتها المعقّدة، والانتقال بثقة إلى المستقبل الرقمي.',
         'about.calloutTitle': 'وضوح ودقّة',
         'about.calloutBody': 'كل نظام نبنيه مصمّم ليكون واضحاً وموثوقاً وقابلاً للتطوّر مع نمو أعمالك.',
 
         'solutions.eyebrow': '03 / حلولنا',
         'solutions.title': 'حلول أعمال مترابطة',
-        'solutions.sub': 'اختر أي عقدة من الحلول أدناه لترى كيف تتصل داخل بنية ROOT Softwares الرقمية.',
+        'solutions.sub': 'اختر أي عقدة من الحلول أدناه لترى كيف تتصل داخل بنية Nexus الرقمية.',
         'solutions.inspect': 'استعرض العقدة',
         'solutions.inspecting': 'تحت الاستعراض',
 
@@ -218,7 +220,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
 
         'products.eyebrow': '05 / المنتجات',
         'products.title': 'منتجاتنا',
-        'products.sub': "«NEXUS» هي عائلة أنظمة الأعمال من ROOT Softwares. أربعة من المنتجات الخمسة تتوفر بثلاث باقات؛ اختر ما يناسب عملك.",
+        'products.sub': "أربعة من المنتجات الخمسة تتوفر بثلاث باقات؛ اختر ما يناسب عملك.",
         'products.ctaText': 'لم تعرف أي نظام يناسب عملك؟ أخبرنا بما تفعله ونحن ندلّك على الأنسب.',
         'products.cta': 'تحدّث إلى ROOT Softwares',
         'products.tierLite': 'Lite',
@@ -232,13 +234,13 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'downloads.disabledNote': 'روابط التنزيل غير منشورة بعد.',
 
         'tech.eyebrow': '07 / التقنية والابتكار',
-        'tech.title': 'داخل النواة الرقمية لـ ROOT Softwares',
+        'tech.title': 'داخل Nexus',
         'tech.sub': 'تعرّف على القدرات الثماني التي تقوم عليها بنية برمجياتنا وبنيتنا السحابية وأنظمتنا الذكية.',
         'tech.core': 'القدرة الأساسية',
 
         'sectors.eyebrow': '08 / القطاعات',
         'sectors.title': 'مبني لطريقة عملك',
-        'sectors.sub': 'كل منتج في عائلة NEXUS مصمّم حول قطاع معيّن: نفس النواة، مرتّبة للعمل الذي يحدث في هذا القطاع كل يوم.',
+        'sectors.sub': 'كل منتج في عائلة Nexus مصمّم حول قطاع معيّن: نفس النواة، مرتّبة للعمل الذي يحدث في هذا القطاع كل يوم.',
 
         'why.eyebrow': '09 / لماذا ROOT Softwares',
         'why.title': 'مبني على الثقة والوضوح والتوسّع',
@@ -250,8 +252,8 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'contact.sub': 'هل لديك فكرة أو تحدٍّ أو عمل يحتاج إلى مستقبل رقمي أذكى؟ لنصنع معاً شيئاً أقوى.',
         'contact.channels': 'قنوات التواصل',
         'contact.replyTag': 'نرد عليك',
-        'contact.emailLabel': 'البريد الرسمي',
-        'contact.phoneLabel': 'الهاتف',
+        'contact.emailLabel': 'مراسلة ROOT Softwares',
+        'contact.phoneLabel': 'الاتصال بـ ROOT Softwares',
         'contact.waLabel': 'واتساب',
         'contact.waValue': 'راسلنا على واتساب',
 
@@ -360,11 +362,11 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       { title: { en: 'Software Maintenance and Support', ar: 'صيانة ودعم البرمجيات' }, category: 'advisory', icon: 'shield-check', desc: { en: 'Monitoring, updates, performance tuning, and long-term technical care.', ar: 'متابعة وتحديثات وضبط أداء ورعاية تقنية طويلة الأمد.' } }
     ];
 
-    /* Four products have three editions; NEXUS ERP is a single package. */
+    /* Four products have three editions; Nexus ERP is a single package. */
     const PRODUCTS = [
       {
         id: 'retail', icon: 'store',
-        name: { en: 'NEXUS Business & Retail', ar: 'NEXUS Business & Retail' },
+        name: { en: 'Nexus Retail', ar: 'Nexus Retail' },
         desc: {
           en: 'A complete point-of-sale and store system for shops, cafés and small businesses. It handles sales, stock, purchases and the daily cash box, so the owner knows exactly what came in and what went out.',
           ar: 'نظام كامل لنقاط البيع وإدارة المتجر، للدكاكين والمقاهي والأعمال الصغيرة. يتولى المبيعات والمخزون والمشتريات وصندوق النقد اليومي، فيعرف صاحب المحل بدقة ما دخل وما خرج.'
@@ -377,7 +379,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'companies', icon: 'building-2',
-        name: { en: 'NEXUS Companies', ar: 'NEXUS Companies' },
+        name: { en: 'Nexus Companies', ar: 'Nexus Companies' },
         desc: {
           en: 'A management system for trading and service companies: accounts, sales, purchases, warehouses and staff in one place. Made for companies that have outgrown spreadsheets and paper registers.',
           ar: 'نظام إدارة للشركات التجارية والخدمية: الحسابات والمبيعات والمشتريات والمخازن والموظفون في مكان واحد. للشركات التي تجاوزت أعمالها جداول البيانات والدفاتر الورقية.'
@@ -390,7 +392,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'hotel', icon: 'hotel',
-        name: { en: 'NEXUS Hotel', ar: 'NEXUS Hotel' },
+        name: { en: 'Nexus Hotel', ar: 'Nexus Hotel' },
         desc: {
           en: 'A system for hotels and furnished apartments: reservations, check-in and check-out, rooms, guests and bills. Room status and the night\'s income stay clear without paper registers.',
           ar: 'نظام للفنادق والشقق المفروشة: الحجوزات وتسجيل الدخول والخروج والغرف والنزلاء والفواتير. تبقى حالة الغرف وإيراد الليلة واضحة بلا دفاتر ورقية.'
@@ -403,7 +405,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'organization', icon: 'users',
-        name: { en: 'NEXUS Organization', ar: 'NEXUS Organization' },
+        name: { en: 'Nexus Organizations', ar: 'Nexus Organizations' },
         desc: {
           en: 'A system for organizations and associations: members, projects, budgets, spending and reports. Built for bodies that must show funders and boards exactly where every amount went.',
           ar: 'نظام للجمعيات والمنظمات: الأعضاء والمشاريع والميزانيات والمصروفات والتقارير. لجهات يجب أن تُظهر للممولين ومجالس الإدارة أين ذهب كل مبلغ بدقة.'
@@ -416,7 +418,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'erp', icon: 'boxes',
-        name: { en: 'NEXUS ERP', ar: 'NEXUS ERP' },
+        name: { en: 'Nexus ERP', ar: 'Nexus ERP' },
         desc: {
           en: 'A full planning system for large companies: accounts, purchases, stores, staff, payroll and reports linked together. One place where management sees the whole business instead of a report from every department.',
           ar: 'نظام تخطيط شامل للشركات الكبيرة: الحسابات والمشتريات والمخازن والموظفون والرواتب والتقارير مترابطة معاً. مكان واحد ترى فيه الإدارة العمل كله، بدل تقرير من كل قسم.'
@@ -430,7 +432,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       { icon: 'orbit', title: { en: 'Digital Transformation', ar: 'التحوّل الرقمي' }, desc: { en: 'A structured move from manual work into connected digital records.', ar: 'انتقال منظّم من العمل اليدوي إلى سجلات رقمية مترابطة.' } },
       { icon: 'git-merge', title: { en: 'Business Automation', ar: 'أتمتة الأعمال' }, desc: { en: 'Process automation that removes repeated steps and speeds up daily execution.', ar: 'أتمتة إجراءات تزيل الخطوات المكرّرة وتسرّع العمل اليومي.' } },
       { icon: 'brain-circuit', title: { en: 'Intelligent Systems', ar: 'أنظمة ذكية' }, desc: { en: 'Data-driven software built for analytics, smart reporting, and better decisions.', ar: 'برمجيات مبنية على البيانات للتحليل والتقارير الذكية وقرارات أفضل.' } },
-      { icon: 'flask-conical', title: { en: 'Innovation and Development', ar: 'الابتكار والتطوير' }, desc: { en: 'Continuous improvement that keeps every NEXUS product current.', ar: 'تطوير مستمر يبقي كل منتج في عائلة NEXUS مواكباً.' } }
+      { icon: 'flask-conical', title: { en: 'Innovation and Development', ar: 'الابتكار والتطوير' }, desc: { en: 'Continuous improvement that keeps every Nexus product current.', ar: 'تطوير مستمر يبقي كل منتج في عائلة Nexus مواكباً.' } }
     ];
 
     const TECH_CAPABILITIES = [
