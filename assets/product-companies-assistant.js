@@ -7,11 +7,11 @@
   var WA = '249913108088';
   var EMAIL = 'nexus.tech.pos.sd@gmail.com';
   var PRODUCT_LINKS = [
-    { name: 'Nexus Retail', href: 'product-business-retail.html' },
-    { name: 'Nexus Companies', href: 'product-companies.html' },
-    { name: 'Nexus Hotel', href: 'product-hotel.html' },
-    { name: 'Nexus Organization', href: 'product-organization.html' },
-    { name: 'Nexus ERP', href: 'product-erp.html' }
+    { name: 'NEXUS Business & Retail', href: 'product-business-retail.html' },
+    { name: 'NEXUS Companies', href: 'product-companies.html' },
+    { name: 'NEXUS Hotel', href: 'product-hotel.html' },
+    { name: 'NEXUS Organization', href: 'product-organization.html' },
+    { name: 'NEXUS ERP', href: 'product-erp.html' }
   ];
 
   var TEXT = {
@@ -27,7 +27,7 @@
       chipBuy: 'How to buy',
       chipSupport: 'Support',
       greet: 'Welcome to ROOT Softwares. Ask about our products, packages, buying or support — or tap one of the buttons below.',
-      products: "We build five business systems:\n• Nexus Retail — shops and small businesses\n• Nexus Companies — trading and service companies\n• Nexus Hotel — hotels and furnished apartments\n• Nexus Organization — organizations and associations\n• Nexus ERP — finance, stock and purchasing in one system\nThe other four products offer Lite, Pro and Max.",
+      products: "We build five business systems:\n• NEXUS Business & Retail — shops and small businesses\n• NEXUS Companies — trading and service companies\n• NEXUS Hotel — hotels and furnished apartments\n• NEXUS Organization — organizations and associations\n• NEXUS ERP — finance, stock and purchasing in one system\nThe other four products offer Lite, Pro and Max.",
       packages: "The other four products offer Lite, Pro and Max:\n• Lite — one branch or one shop with a small team.\n• Pro — several branches, more users, transfers between branches and staff permissions.\n• Max — high daily volume, many branches, detailed reports and priority support.\nUse “Which package fits you?” on the other four product pages for a suggestion in three questions.",
       price: "Price is on request. Tell us which product you want and, if it has editions, which package. We will send the quote.",
       buy: "Buying steps: choose the product and a package if it has editions, send the order request from the product page, then we confirm the licence after the bank transfer and send it to your email. There is no online payment on this site.",
@@ -50,7 +50,7 @@
       chipBuy: 'الشراء',
       chipSupport: 'الدعم',
       greet: 'مرحباً بك في ROOT Softwares. اسأل عن المنتجات أو الباقات أو الشراء أو الدعم — أو اضغط أحد الأزرار أدناه.',
-      products: "نبني خمسة أنظمة أعمال:\n• Nexus Retail — للمحلات والأعمال الصغيرة\n• Nexus Companies — للشركات التجارية والخدمية\n• Nexus Hotel — للفنادق والشقق المفروشة\n• Nexus Organization — للمنظمات والجمعيات\n• Nexus ERP — المالية والمخزون والمشتريات في نظام واحد\nالأنظمة الأربعة الأخرى تتوفر بباقات Lite وPro وMax.",
+      products: "نبني خمسة أنظمة أعمال:\n• NEXUS Business & Retail — للمحلات والأعمال الصغيرة\n• NEXUS Companies — للشركات التجارية والخدمية\n• NEXUS Hotel — للفنادق والشقق المفروشة\n• NEXUS Organization — للمنظمات والجمعيات\n• NEXUS ERP — المالية والمخزون والمشتريات في نظام واحد\nالأنظمة الأربعة الأخرى تتوفر بباقات Lite وPro وMax.",
       packages: "تتوفر باقات Lite وPro وMax للأنظمة الأربعة الأخرى:\n• Lite — فرع أو محل واحد بفريق صغير.\n• Pro — عدة فروع ومستخدمون أكثر وتحويل مخزون بين الفروع وصلاحيات للموظفين.\n• Max — حركة يومية عالية وفروع كثيرة وتقارير مفصّلة ودعم بأولوية.\nاستخدم «أي باقة تناسبك؟» في صفحات المنتجات الأربعة الأخرى لتحصل على اقتراح من ثلاثة أسئلة.",
       price: "السعر عند الطلب. أخبرنا بالنظام الذي تريده، وبالباقة إذا كان له عدة باقات، ونرسل لك عرض السعر.",
       buy: "خطوات الشراء: اختر النظام والباقة إن كان له باقات متعددة، وأرسل طلبك من صفحة المنتج، ثم نؤكد الترخيص بعد التحويل البنكي ونرسله إلى بريدك. لا يوجد دفع إلكتروني في هذا الموقع.",

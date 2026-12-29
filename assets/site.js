@@ -360,11 +360,11 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       { title: { en: 'Software Maintenance and Support', ar: 'صيانة ودعم البرمجيات' }, category: 'advisory', icon: 'shield-check', desc: { en: 'Monitoring, updates, performance tuning, and long-term technical care.', ar: 'متابعة وتحديثات وضبط أداء ورعاية تقنية طويلة الأمد.' } }
     ];
 
-    /* Four products have three editions; Nexus ERP is a single package. */
+    /* Four products have three editions; NEXUS ERP is a single package. */
     const PRODUCTS = [
       {
         id: 'retail', icon: 'store',
-        name: { en: 'Nexus Retail', ar: 'Nexus Retail' },
+        name: { en: 'NEXUS Business & Retail', ar: 'NEXUS Business & Retail' },
         desc: {
           en: 'A complete point-of-sale and store system for shops, cafés and small businesses. It handles sales, stock, purchases and the daily cash box, so the owner knows exactly what came in and what went out.',
           ar: 'نظام كامل لنقاط البيع وإدارة المتجر، للدكاكين والمقاهي والأعمال الصغيرة. يتولى المبيعات والمخزون والمشتريات وصندوق النقد اليومي، فيعرف صاحب المحل بدقة ما دخل وما خرج.'
@@ -377,7 +377,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'companies', icon: 'building-2',
-        name: { en: 'Nexus Companies', ar: 'Nexus Companies' },
+        name: { en: 'NEXUS Companies', ar: 'NEXUS Companies' },
         desc: {
           en: 'A management system for trading and service companies: accounts, sales, purchases, warehouses and staff in one place. Made for companies that have outgrown spreadsheets and paper registers.',
           ar: 'نظام إدارة للشركات التجارية والخدمية: الحسابات والمبيعات والمشتريات والمخازن والموظفون في مكان واحد. للشركات التي تجاوزت أعمالها جداول البيانات والدفاتر الورقية.'
@@ -390,7 +390,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'hotel', icon: 'hotel',
-        name: { en: 'Nexus Hotel', ar: 'Nexus Hotel' },
+        name: { en: 'NEXUS Hotel', ar: 'NEXUS Hotel' },
         desc: {
           en: 'A system for hotels and furnished apartments: reservations, check-in and check-out, rooms, guests and bills. Room status and the night\'s income stay clear without paper registers.',
           ar: 'نظام للفنادق والشقق المفروشة: الحجوزات وتسجيل الدخول والخروج والغرف والنزلاء والفواتير. تبقى حالة الغرف وإيراد الليلة واضحة بلا دفاتر ورقية.'
@@ -403,7 +403,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'organization', icon: 'users',
-        name: { en: 'Nexus Organization', ar: 'Nexus Organization' },
+        name: { en: 'NEXUS Organization', ar: 'NEXUS Organization' },
         desc: {
           en: 'A system for organizations and associations: members, projects, budgets, spending and reports. Built for bodies that must show funders and boards exactly where every amount went.',
           ar: 'نظام للجمعيات والمنظمات: الأعضاء والمشاريع والميزانيات والمصروفات والتقارير. لجهات يجب أن تُظهر للممولين ومجالس الإدارة أين ذهب كل مبلغ بدقة.'
@@ -416,7 +416,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'erp', icon: 'boxes',
-        name: { en: 'Nexus ERP', ar: 'Nexus ERP' },
+        name: { en: 'NEXUS ERP', ar: 'NEXUS ERP' },
         desc: {
           en: 'A full planning system for large companies: accounts, purchases, stores, staff, payroll and reports linked together. One place where management sees the whole business instead of a report from every department.',
           ar: 'نظام تخطيط شامل للشركات الكبيرة: الحسابات والمشتريات والمخازن والموظفون والرواتب والتقارير مترابطة معاً. مكان واحد ترى فيه الإدارة العمل كله، بدل تقرير من كل قسم.'
