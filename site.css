@@ -1272,3 +1272,18 @@ html[data-theme="light"] :where(a,button,[role="button"],input,select,textarea):
   outline-color: #0A63C8;
   box-shadow: 0 0 0 4px rgba(10,99,200,.14);
 }
+
+/* Hero telemetry micro-panels sit inside the character plate.
+   The compiled utility set has no inset/max-width helpers for this, so they are
+   positioned here: the panels used to hang off the plate edge and their labels
+   were cut ("INTELLIGEN", "Adaptive C"). */
+.character-stage > .hero-telemetry-end,
+.character-stage > .hero-telemetry-start {
+  position: absolute;
+  max-width: calc(100% - 32px);
+  z-index: 30;
+}
+.character-stage > .hero-telemetry-end { top: 62px; right: 16px; }
+.character-stage > .hero-telemetry-start { bottom: 58px; left: 16px; }
+.character-stage > .hero-telemetry-end > div:last-child,
+.character-stage > .hero-telemetry-start > div:last-child { min-width: 0; }
