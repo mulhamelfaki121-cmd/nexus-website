@@ -1,5 +1,5 @@
 /* ==================================================================
-   NEXUS TECHNOLOGY — on-site assistant (static Q&A, no server, no API key)
+   ROOT SOFTWARES — on-site assistant (static Q&A, no server, no API key)
    ================================================================== */
 (function () {
   'use strict';
@@ -26,7 +26,7 @@
       chipPackages: 'Packages',
       chipBuy: 'How to buy',
       chipSupport: 'Support',
-      greet: 'Welcome to NEXUS Technology. Ask about our products, packages, buying or support — or tap one of the buttons below.',
+      greet: 'Welcome to ROOT Softwares. Ask about our products, packages, buying or support — or tap one of the buttons below.',
       products: "We build five business systems:\n• Nexus Business & Retail — shops and small businesses\n• Nexus Business Companies Management System — trading and service companies\n• Nexus Hotel Management System — hotels and furnished apartments\n• Nexus Organization Management System — organizations and associations\n• NEXUS ERP — finance, stock and purchasing in one system\nThe other four products offer Lite, Pro and Max.",
       packages: "The other four products offer Lite, Pro and Max:\n• Lite — one branch or one shop with a small team.\n• Pro — several branches, more users, transfers between branches and staff permissions.\n• Max — high daily volume, many branches, detailed reports and priority support.\nUse “Which package fits you?” on the other four product pages for a suggestion in three questions.",
       price: "Price is on request. Tell us which product you want and, if it has editions, which package. We will send the quote.",
@@ -34,7 +34,7 @@
       offline: 'Yes. The local installation runs on your own computer inside the shop and keeps working without internet. The cloud option needs internet.',
       languages: 'The system and this site work in Arabic and English, with full right-to-left support for Arabic.',
       support: 'Support is available on WhatsApp and email. Write to us and we reply with the steps, or with a remote session when needed.',
-      who: 'NEXUS Technology builds business management systems: sales, accounts, stock, reservations and reports in one system. Contact: ' + EMAIL,
+      who: 'ROOT Softwares builds business management systems: sales, accounts, stock, reservations and reports in one system. Contact: ' + EMAIL,
       fallback: 'Sorry, I did not understand that question. A person can answer you directly on WhatsApp.',
       contact: 'You can reach us on WhatsApp at +249 913 108 088, or by email at ' + EMAIL + '.'
     },
@@ -49,7 +49,7 @@
       chipPackages: 'الباقات',
       chipBuy: 'الشراء',
       chipSupport: 'الدعم',
-      greet: 'مرحباً بك في NEXUS Technology. اسأل عن المنتجات أو الباقات أو الشراء أو الدعم — أو اضغط أحد الأزرار أدناه.',
+      greet: 'مرحباً بك في ROOT Softwares. اسأل عن المنتجات أو الباقات أو الشراء أو الدعم — أو اضغط أحد الأزرار أدناه.',
       products: "نبني خمسة أنظمة أعمال:\n• Nexus Business & Retail — للمحلات والأعمال الصغيرة\n• Nexus Business Companies Management System — للشركات التجارية والخدمية\n• Nexus Hotel Management System — للفنادق والشقق المفروشة\n• Nexus Organization Management System — للمنظمات والجمعيات\n• NEXUS ERP — المالية والمخزون والمشتريات في نظام واحد\nالأنظمة الأربعة الأخرى تتوفر بباقات Lite وPro وMax.",
       packages: "تتوفر باقات Lite وPro وMax للأنظمة الأربعة الأخرى:\n• Lite — فرع أو محل واحد بفريق صغير.\n• Pro — عدة فروع ومستخدمون أكثر وتحويل مخزون بين الفروع وصلاحيات للموظفين.\n• Max — حركة يومية عالية وفروع كثيرة وتقارير مفصّلة ودعم بأولوية.\nاستخدم «أي باقة تناسبك؟» في صفحات المنتجات الأربعة الأخرى لتحصل على اقتراح من ثلاثة أسئلة.",
       price: "السعر عند الطلب. أخبرنا بالنظام الذي تريده، وبالباقة إذا كان له عدة باقات، ونرسل لك عرض السعر.",
@@ -57,7 +57,7 @@
       offline: 'نعم. النسخة المحلية تعمل على جهازك داخل المحل بلا إنترنت. النسخة السحابية تحتاج إنترنت.',
       languages: 'النظام وهذا الموقع يعملان بالعربي والإنجليزي، مع دعم كامل للاتجاه من اليمين إلى اليسار.',
       support: 'الدعم متاح على واتساب والبريد. اكتب لنا ونرد بالخطوات، أو بجلسة عن بُعد عند الحاجة.',
-      who: 'NEXUS Technology تبني أنظمة إدارة الأعمال: المبيعات والحسابات والمخزون والحجوزات والتقارير في نظام واحد. للتواصل: ' + EMAIL,
+      who: 'ROOT Softwares تبني أنظمة إدارة الأعمال: المبيعات والحسابات والمخزون والحجوزات والتقارير في نظام واحد. للتواصل: ' + EMAIL,
       fallback: 'عذراً، لم أفهم السؤال. يمكنك التحدث مع شخص مباشرة على واتساب.',
       contact: 'تواصل معنا على واتساب +249 913 108 088، أو بالبريد ' + EMAIL + '.'
     }
