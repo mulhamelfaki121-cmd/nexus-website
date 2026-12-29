@@ -16,7 +16,10 @@ function applyTheme(mode) {
   b.textContent = mode === 'light' ? t('dark') : t('light');
 }
 document.getElementById('theme-btn').addEventListener('click', () => {
-  applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  // The other theme grows out of this button as a circle; the label follows once it lands.
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  if (window.RootTheme) window.RootTheme.wipe(next, document.getElementById('theme-btn'), () => applyTheme(next));
+  else applyTheme(next);
 });
 
 /* ---- language ---- */

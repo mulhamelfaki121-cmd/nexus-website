@@ -847,7 +847,9 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
 
       /* ---------------- theme (dark default, light optional) ---------------- */
       const THEME_KEY = 'nexus-theme';
-      let theme = 'dark';
+      // The boot script already set the attribute (saved choice, else the system's), so the
+      // page starts on the theme it is actually painted with.
+      let theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 
       function updateThemeLabels() {
         const label = document.getElementById('theme-toggle-label');
@@ -873,9 +875,16 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         updateThemeLabels();
       }
 
-      function toggleTheme() {
-        applyTheme(theme === 'light' ? 'dark' : 'light');
-        showToast(theme === 'light' ? t('toast.themeLight') : t('toast.themeDark'));
+      function toggleTheme(ev) {
+        const next = theme === 'light' ? 'dark' : 'light';
+        const btn = (ev && ev.currentTarget) || document.getElementById('theme-toggle-btn');
+        const land = () => {
+          applyTheme(next);
+          showToast(theme === 'light' ? t('toast.themeLight') : t('toast.themeDark'));
+        };
+        // The other theme grows out of the button the visitor pressed, in both directions.
+        if (window.RootTheme) window.RootTheme.wipe(next, btn, land);
+        else land();
       }
 
       document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
@@ -1191,8 +1200,11 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
 
       /* ---------------- init ---------------- */
       function init() {
-        let savedTheme = 'dark';
-        try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { savedTheme = 'dark'; }
+        // The boot script already decided: the visitor's saved choice, else the system's.
+        // Reading the attribute keeps that decision instead of forcing dark over it.
+        const painted = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        let savedTheme = painted;
+        try { savedTheme = localStorage.getItem(THEME_KEY) || painted; } catch (e) { savedTheme = painted; }
         applyTheme(savedTheme, { persist: false });
 
         let stored = 'en';

@@ -1287,3 +1287,14 @@ html[data-theme="light"] :where(a,button,[role="button"],input,select,textarea):
 .character-stage > .hero-telemetry-start { bottom: 58px; left: 16px; }
 .character-stage > .hero-telemetry-end > div:last-child,
 .character-stage > .hero-telemetry-start > div:last-child { min-width: 0; }
+
+/* ---- theme switch: the other theme grows as a circle from the button ---- */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2147483647; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
