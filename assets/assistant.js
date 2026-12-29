@@ -115,7 +115,7 @@
     + 'html[data-theme="light"] .nx-bot-input:focus{border-color:#0A63C8;box-shadow:0 0 0 3px rgba(10,99,200,.14)}'
     + '.nx-bot-launch:focus-visible,.nx-chip:focus-visible,.nx-bot-close:focus-visible,.nx-bot-send:focus-visible{outline:2px solid #00D5FF;outline-offset:3px}'
     + 'html[data-theme="light"] .nx-bot-launch:focus-visible,html[data-theme="light"] .nx-chip:focus-visible,html[data-theme="light"] .nx-bot-close:focus-visible,html[data-theme="light"] .nx-bot-send:focus-visible{outline-color:#0A63C8;box-shadow:0 0 0 4px rgba(10,99,200,.13)}'
-    + '@media (max-width:420px){.nx-bot-launch span{display:none}.nx-bot-launch{padding:14px;border-radius:50%}}';
+    + '@media (max-width:420px){.nx-bot-launch .nx-bot-launch-label{display:none}.nx-bot-launch{padding:12px;border-radius:50%;gap:0}}';
 
   var style = document.createElement('style');
   style.id = 'nx-bot-styles';
@@ -125,7 +125,7 @@
   var launch = document.createElement('button');
   launch.type = 'button';
   launch.className = 'nx-bot-launch';
-  launch.innerHTML = '<span aria-hidden="true">💬</span><span class="nx-bot-launch-label"></span>';
+  launch.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="nx-bot-launch-label"></span>';
 
   var panel = document.createElement('section');
   panel.className = 'nx-bot';
