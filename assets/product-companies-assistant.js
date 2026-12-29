@@ -1,5 +1,5 @@
 /* ==================================================================
-   ROOT Softwares — on-site assistant (static Q&A, no server, no API key)
+   ROOT Software — on-site assistant (static Q&A, no server, no API key)
    ================================================================== */
 (function () {
   'use strict';
@@ -16,8 +16,8 @@
 
   var TEXT = {
     en: {
-      open: 'Chat with ROOT Softwares',
-      title: 'ROOT Softwares Assistant',
+      open: 'Chat with ROOT Software',
+      title: 'ROOT Software Assistant',
       subtitle: 'Answers from a fixed list of questions.',
       placeholder: 'Write your question…',
       send: 'Send',
@@ -26,7 +26,7 @@
       chipPackages: 'Packages',
       chipBuy: 'How to buy',
       chipSupport: 'Support',
-      greet: 'Welcome to ROOT Softwares. Ask about Nexus products, packages, buying or support.',
+      greet: 'Welcome to ROOT Software. Ask about Nexus products, packages, buying or support.',
       products: "We build five business systems:\n• Nexus Retail — shops and small businesses\n• Nexus Companies — trading and service companies\n• Nexus Hotel — hotels and furnished apartments\n• Nexus Organizations — organizations and associations\n• Nexus ERP — finance, stock and purchasing in one system\nThe other four products offer Lite, Pro and Max.",
       packages: "The other four products offer Lite, Pro and Max:\n• Lite — one branch or one shop with a small team.\n• Pro — several branches, more users, transfers between branches and staff permissions.\n• Max — high daily volume, many branches, detailed reports and priority support.\nUse “Which package fits you?” on the other four product pages for a suggestion in three questions.",
       price: "Price is on request. Tell us which product you want and, if it has editions, which package. We will send the quote.",
@@ -34,13 +34,13 @@
       offline: 'Yes. The local installation runs on your own computer inside the shop and keeps working without internet. The cloud option needs internet.',
       languages: 'The system and this site work in Arabic and English, with full right-to-left support for Arabic.',
       support: 'Support is available on WhatsApp and email. Write to us and we reply with the steps, or with a remote session when needed.',
-      who: 'ROOT Softwares builds business management systems: sales, accounts, stock, reservations and reports in one system. Contact: ' + EMAIL,
+      who: 'ROOT Software builds business management systems: sales, accounts, stock, reservations and reports in one system. Contact: ' + EMAIL,
       fallback: 'Sorry, I did not understand that question. A person can answer you directly on WhatsApp.',
       contact: 'You can reach us on WhatsApp at +249 913 108 088, or by email at ' + EMAIL + '.'
     },
     ar: {
-      open: 'تحدّث مع ROOT Softwares',
-      title: 'مساعد ROOT Softwares',
+      open: 'تحدّث مع ROOT Software',
+      title: 'مساعد ROOT Software',
       subtitle: 'يجيب من قائمة أسئلة ثابتة.',
       placeholder: 'اكتب سؤالك…',
       send: 'إرسال',
@@ -49,7 +49,7 @@
       chipPackages: 'الباقات',
       chipBuy: 'الشراء',
       chipSupport: 'الدعم',
-      greet: 'مرحباً بك في ROOT Softwares. اسأل عن منتجات Nexus والباقات والشراء والدعم.',
+      greet: 'مرحباً بك في ROOT Software. اسأل عن منتجات Nexus والباقات والشراء والدعم.',
       products: "نبني خمسة أنظمة أعمال:\n• Nexus Retail — للمحلات والأعمال الصغيرة\n• Nexus Companies — للشركات التجارية والخدمية\n• Nexus Hotel — للفنادق والشقق المفروشة\n• Nexus Organizations — للمنظمات والجمعيات\n• Nexus ERP — المالية والمخزون والمشتريات في نظام واحد\nالأنظمة الأربعة الأخرى تتوفر بباقات Lite وPro وMax.",
       packages: "تتوفر باقات Lite وPro وMax للأنظمة الأربعة الأخرى:\n• Lite — فرع أو محل واحد بفريق صغير.\n• Pro — عدة فروع ومستخدمون أكثر وتحويل مخزون بين الفروع وصلاحيات للموظفين.\n• Max — حركة يومية عالية وفروع كثيرة وتقارير مفصّلة ودعم بأولوية.\nاستخدم «أي باقة تناسبك؟» في صفحات المنتجات الأربعة الأخرى لتحصل على اقتراح من ثلاثة أسئلة.",
       price: "السعر عند الطلب. أخبرنا بالنظام الذي تريده، وبالباقة إذا كان له عدة باقات، ونرسل لك عرض السعر.",
@@ -57,7 +57,7 @@
       offline: 'نعم. النسخة المحلية تعمل على جهازك داخل المحل بلا إنترنت. النسخة السحابية تحتاج إنترنت.',
       languages: 'النظام وهذا الموقع يعملان بالعربي والإنجليزي، مع دعم كامل للاتجاه من اليمين إلى اليسار.',
       support: 'الدعم متاح على واتساب والبريد. اكتب لنا ونرد بالخطوات، أو بجلسة عن بُعد عند الحاجة.',
-      who: 'ROOT Softwares تبني أنظمة إدارة الأعمال: المبيعات والحسابات والمخزون والحجوزات والتقارير في نظام واحد. للتواصل: ' + EMAIL,
+      who: 'ROOT Software تبني أنظمة إدارة الأعمال: المبيعات والحسابات والمخزون والحجوزات والتقارير في نظام واحد. للتواصل: ' + EMAIL,
       fallback: 'عذراً، لم أفهم السؤال. يمكنك التحدث مع شخص مباشرة على واتساب.',
       contact: 'تواصل معنا على واتساب +249 913 108 088، أو بالبريد ' + EMAIL + '.'
     }
@@ -135,7 +135,7 @@
   var panel = document.createElement('section');
   panel.className = 'nx-bot';
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'ROOT Softwares assistant');
+  panel.setAttribute('aria-label', 'ROOT Software assistant');
   panel.innerHTML = ''
     + '<header class="nx-bot-head"><div><div class="nx-bot-title"></div><div class="nx-bot-sub"></div></div>'
     + '<button type="button" class="nx-bot-close" aria-label="Close">×</button></header>'
