@@ -1,5 +1,5 @@
 /* ==================================================================
-   ROOT SOFTWARES — on-site assistant (static Q&A, no server, no API key)
+   ROOT Softwares — on-site assistant (static Q&A, no server, no API key)
    ================================================================== */
 (function () {
   'use strict';
@@ -7,17 +7,17 @@
   var WA = '249913108088';
   var EMAIL = 'nexus.tech.pos.sd@gmail.com';
   var PRODUCT_LINKS = [
-    { name: 'Nexus Business & Retail', href: 'product-business-retail.html' },
-    { name: 'Nexus Business Companies Management System', href: 'product-companies.html' },
-    { name: 'Nexus Hotel Management System', href: 'product-hotel.html' },
-    { name: 'Nexus Organization Management System', href: 'product-organization.html' },
-    { name: 'NEXUS ERP', href: 'product-erp.html' }
+    { name: 'Nexus Retail', href: 'product-business-retail.html' },
+    { name: 'Nexus Companies', href: 'product-companies.html' },
+    { name: 'Nexus Hotel', href: 'product-hotel.html' },
+    { name: 'Nexus Organization', href: 'product-organization.html' },
+    { name: 'Nexus ERP', href: 'product-erp.html' }
   ];
 
   var TEXT = {
     en: {
-      open: 'Chat with NEXUS',
-      title: 'NEXUS Assistant',
+      open: 'Chat with ROOT Softwares',
+      title: 'ROOT Softwares Assistant',
       subtitle: 'Answers from a fixed list of questions.',
       placeholder: 'Write your question…',
       send: 'Send',
@@ -27,7 +27,7 @@
       chipBuy: 'How to buy',
       chipSupport: 'Support',
       greet: 'Welcome to ROOT Softwares. Ask about our products, packages, buying or support — or tap one of the buttons below.',
-      products: "We build five business systems:\n• Nexus Business & Retail — shops and small businesses\n• Nexus Business Companies Management System — trading and service companies\n• Nexus Hotel Management System — hotels and furnished apartments\n• Nexus Organization Management System — organizations and associations\n• NEXUS ERP — finance, stock and purchasing in one system\nThe other four products offer Lite, Pro and Max.",
+      products: "We build five business systems:\n• Nexus Retail — shops and small businesses\n• Nexus Companies — trading and service companies\n• Nexus Hotel — hotels and furnished apartments\n• Nexus Organization — organizations and associations\n• Nexus ERP — finance, stock and purchasing in one system\nThe other four products offer Lite, Pro and Max.",
       packages: "The other four products offer Lite, Pro and Max:\n• Lite — one branch or one shop with a small team.\n• Pro — several branches, more users, transfers between branches and staff permissions.\n• Max — high daily volume, many branches, detailed reports and priority support.\nUse “Which package fits you?” on the other four product pages for a suggestion in three questions.",
       price: "Price is on request. Tell us which product you want and, if it has editions, which package. We will send the quote.",
       buy: "Buying steps: choose the product and a package if it has editions, send the order request from the product page, then we confirm the licence after the bank transfer and send it to your email. There is no online payment on this site.",
@@ -39,8 +39,8 @@
       contact: 'You can reach us on WhatsApp at +249 913 108 088, or by email at ' + EMAIL + '.'
     },
     ar: {
-      open: 'تحدّث مع NEXUS',
-      title: 'مساعد NEXUS',
+      open: 'تحدّث مع ROOT Softwares',
+      title: 'مساعد ROOT Softwares',
       subtitle: 'يجيب من قائمة أسئلة ثابتة.',
       placeholder: 'اكتب سؤالك…',
       send: 'إرسال',
@@ -50,7 +50,7 @@
       chipBuy: 'الشراء',
       chipSupport: 'الدعم',
       greet: 'مرحباً بك في ROOT Softwares. اسأل عن المنتجات أو الباقات أو الشراء أو الدعم — أو اضغط أحد الأزرار أدناه.',
-      products: "نبني خمسة أنظمة أعمال:\n• Nexus Business & Retail — للمحلات والأعمال الصغيرة\n• Nexus Business Companies Management System — للشركات التجارية والخدمية\n• Nexus Hotel Management System — للفنادق والشقق المفروشة\n• Nexus Organization Management System — للمنظمات والجمعيات\n• NEXUS ERP — المالية والمخزون والمشتريات في نظام واحد\nالأنظمة الأربعة الأخرى تتوفر بباقات Lite وPro وMax.",
+      products: "نبني خمسة أنظمة أعمال:\n• Nexus Retail — للمحلات والأعمال الصغيرة\n• Nexus Companies — للشركات التجارية والخدمية\n• Nexus Hotel — للفنادق والشقق المفروشة\n• Nexus Organization — للمنظمات والجمعيات\n• Nexus ERP — المالية والمخزون والمشتريات في نظام واحد\nالأنظمة الأربعة الأخرى تتوفر بباقات Lite وPro وMax.",
       packages: "تتوفر باقات Lite وPro وMax للأنظمة الأربعة الأخرى:\n• Lite — فرع أو محل واحد بفريق صغير.\n• Pro — عدة فروع ومستخدمون أكثر وتحويل مخزون بين الفروع وصلاحيات للموظفين.\n• Max — حركة يومية عالية وفروع كثيرة وتقارير مفصّلة ودعم بأولوية.\nاستخدم «أي باقة تناسبك؟» في صفحات المنتجات الأربعة الأخرى لتحصل على اقتراح من ثلاثة أسئلة.",
       price: "السعر عند الطلب. أخبرنا بالنظام الذي تريده، وبالباقة إذا كان له عدة باقات، ونرسل لك عرض السعر.",
       buy: "خطوات الشراء: اختر النظام والباقة إن كان له باقات متعددة، وأرسل طلبك من صفحة المنتج، ثم نؤكد الترخيص بعد التحويل البنكي ونرسله إلى بريدك. لا يوجد دفع إلكتروني في هذا الموقع.",
@@ -130,7 +130,7 @@
   var panel = document.createElement('section');
   panel.className = 'nx-bot';
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'NEXUS assistant');
+  panel.setAttribute('aria-label', 'ROOT Softwares assistant');
   panel.innerHTML = ''
     + '<header class="nx-bot-head"><div><div class="nx-bot-title"></div><div class="nx-bot-sub"></div></div>'
     + '<button type="button" class="nx-bot-close" aria-label="Close">×</button></header>'
@@ -232,12 +232,20 @@
     });
   }
 
+  /* The welcome bubble follows the page language: if the visitor switched to
+     Arabic after opening the panel, the greeting used to stay English. */
+  function refreshGreet() {
+    var g = body.querySelector('[data-nx-greet]');
+    if (g && !body.querySelector('.nx-msg.user')) g.textContent = tx().greet;
+  }
+
   function open() {
     panel.classList.add('is-open');
     launch.style.display = 'none';
     if (!started) {
       started = true;
       addMsg(tx().greet, 'bot', false);
+      if (body.lastElementChild) body.lastElementChild.setAttribute('data-nx-greet', '1');
     }
     input.focus();
   }
@@ -264,12 +272,12 @@
   // repaint whenever the page language changes (site toggle or product page button)
   var lastLang = lang();
   new MutationObserver(function () {
-    if (lang() !== lastLang) { lastLang = lang(); paint(); }
+    if (lang() !== lastLang) { lastLang = lang(); paint(); refreshGreet(); }
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   document.addEventListener('click', function (ev) {
     var el = ev.target;
     if (el && el.closest && el.closest('#lang-toggle-btn, #lang-btn')) {
-      setTimeout(paint, 60);
+      setTimeout(function () { paint(); refreshGreet(); }, 60);
     }
   }, true);
 })();
