@@ -241,9 +241,15 @@ html[data-theme="light"] .btn-glass { color: #0B1B33; }
 .dl-state--ok { color: var(--ok); }
 
 /* ---------- 8. Light / dark elevation ------------------------------------ */
-/* the hero card's specular caption sits on near-white glass in light mode */
-html[data-theme="light"] .character-plate > .absolute.top-3 {
-  color: #56789E !important;
+/* These two plates stay dark in light mode: the artwork inside them was rendered
+   on a dark studio backdrop, and its shadow and glow are part of the image. On
+   white glass that backdrop reads as a grey smudge, so the site's own dark plate
+   wins over the glass surface. */
+html[data-theme="light"] .character-plate,
+html[data-theme="light"] .tech-core-vault {
+  background: linear-gradient(150deg, rgba(8, 30, 58, 0.98), rgba(4, 15, 32, 0.98)) !important;
+  border: 1px solid rgba(11, 107, 213, 0.42) !important;
+  box-shadow: 0 18px 42px -22px rgba(11, 40, 80, 0.32), inset 0 1px 0 rgba(139, 234, 255, 0.14) !important;
 }
 
 html[data-theme="light"] .glass-divider {
