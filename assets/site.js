@@ -75,7 +75,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
 
         'products.eyebrow': '05 / Products',
         'products.title': 'Our Products',
-        'products.sub': "Four of the five products come in three editions; choose the one that matches your work.",
+        'products.sub': "Five of the six products come in three editions; choose the one that matches your work.",
         'products.ctaText': 'Not sure which product fits your business? Tell us what you do and we will point you to the right one.',
         'products.cta': 'Talk to ROOT Software',
         'products.tierLite': 'Lite',
@@ -220,7 +220,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
 
         'products.eyebrow': '05 / المنتجات',
         'products.title': 'منتجاتنا',
-        'products.sub': "أربعة من المنتجات الخمسة تتوفر بثلاث باقات؛ اختر ما يناسب عملك.",
+        'products.sub': "خمسة من المنتجات الستة تتوفر بثلاث باقات؛ اختر ما يناسب عملك.",
         'products.ctaText': 'لم تعرف أي نظام يناسب عملك؟ أخبرنا بما تفعله ونحن ندلّك على الأنسب.',
         'products.cta': 'تحدّث إلى ROOT Software',
         'products.tierLite': 'Lite',
@@ -414,6 +414,19 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
           lite: { en: 'For a small organization with one office and a few projects.', ar: 'لمنظمة صغيرة بمكتب واحد ومشاريع قليلة.' },
           pro: { en: 'For an organization running several projects and teams at the same time.', ar: 'لمنظمة تدير عدة مشاريع وفرق في وقت واحد.' },
           max: { en: 'For a large organization or a group of branches with many projects and funders.', ar: 'لمنظمة كبيرة أو مجموعة فروع بمشاريع وممولين كثيرين.' }
+        }
+      },
+      {
+        id: 'factories', icon: 'factory',
+        name: { en: 'Nexus Factories', ar: 'Nexus Factories' },
+        desc: {
+          en: 'A system for factories and production workshops: production orders, raw materials and their stores, work in progress, finished goods and the cost of each unit, with the accounts and reports that follow them.',
+          ar: 'نظام للمصانع وورش الإنتاج: أوامر الإنتاج، والمواد الخام ومخازنها، والإنتاج تحت التشغيل، والمنتج التام، وتكلفة كل وحدة، مع الحسابات والتقارير التي تتبعها.'
+        },
+        tiers: {
+          lite: { en: 'For a workshop with one production line.', ar: 'لورشة بخط إنتاج واحد.' },
+          pro: { en: 'For a factory with several lines, raw-material stores and a production team.', ar: 'لمصنع بعدة خطوط ومخازن مواد خام وفريق إنتاج.' },
+          max: { en: 'For a large factory or a group of plants run under one management.', ar: 'لمصنع كبير أو مجموعة معامل تُدار بإدارة واحدة.' }
         }
       },
       {

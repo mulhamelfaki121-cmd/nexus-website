@@ -27,7 +27,7 @@
       chipBuy: 'How to buy',
       chipSupport: 'Support',
       greet: 'Welcome to ROOT Software. Ask about Nexus products, packages, buying or support.',
-      products: "We build five business systems:\n• Nexus Retail — shops and small businesses\n• Nexus Companies — trading and service companies\n• Nexus Hotel — hotels and furnished apartments\n• Nexus Organizations — organizations and associations\n• Nexus ERP — finance, stock and purchasing in one system\nThe other four products offer Lite, Pro and Max.",
+      products: "We build five business systems:\n• Nexus Retail — shops and small businesses\n• Nexus Companies — trading and service companies\n• Nexus Hotel — hotels and furnished apartments\n• Nexus Factories — factories and production workshops\n• Nexus Organizations — organizations and associations\n• Nexus ERP — finance, stock and purchasing in one system\nThe other four products offer Lite, Pro and Max.",
       packages: "The other four products offer Lite, Pro and Max:\n• Lite — one branch or one shop with a small team.\n• Pro — several branches, more users, transfers between branches and staff permissions.\n• Max — high daily volume, many branches, detailed reports and priority support.\nUse “Which package fits you?” on the other four product pages for a suggestion in three questions.",
       price: "Price is on request. Tell us which product you want and, if it has editions, which package. We will send the quote.",
       buy: "Buying steps: choose the product and a package if it has editions, send the order request from the product page, then we confirm the licence after the bank transfer and send it to your email. There is no online payment on this site.",
@@ -64,7 +64,7 @@
   };
 
   var RULES = [
-    { key: 'products', words: ['product', 'products', 'system', 'systems', 'retail', 'hotel', 'erp', 'organization', 'companies', 'منتج', 'منتجات', 'نظام', 'أنظمة', 'تجزئة', 'فندق', 'منظمة', 'شركات'] },
+    { key: 'products', words: ['product', 'products', 'system', 'systems', 'retail', 'hotel', 'erp', 'organization', 'companies', 'factories', 'منتج', 'منتجات', 'نظام', 'أنظمة', 'تجزئة', 'فندق', 'منظمة', 'شركات'] },
     { key: 'packages', words: ['package', 'packages', 'lite', 'pro', 'max', 'tier', 'edition', 'باقة', 'باقات', 'نسخة', 'لايت', 'برو', 'ماكس'] },
     { key: 'price', words: ['price', 'cost', 'how much', 'quote', 'سعر', 'كم', 'تكلفة', 'عرض سعر'] },
     { key: 'buy', words: ['buy', 'purchase', 'order', 'subscribe', 'payment', 'pay', 'شراء', 'أشتري', 'طلب', 'دفع', 'تحويل', 'اشتراك'] },
