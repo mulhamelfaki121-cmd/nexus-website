@@ -704,17 +704,8 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
               </div>
               <h3 class="text-sm font-semibold text-glasswhite leading-snug break-words pt-1">${L(product.name)}</h3>
             </div>
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              title="${t('downloads.disabledNote')}"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-iceblue/15 bg-white/[0.03] text-softsilver/60 cursor-not-allowed"
-            >
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>${t('downloads.comingSoon')}</span>
-            </button>
-            <a href="${productHref(product)}" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold btn-primary">
+            <span class="dl-state" data-slot="state" title="${t('downloads.disabledNote')}">${t('downloads.comingSoon')}</span>
+            <a href="${productHref(product)}" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold btn-glass">
               <span>${t('products.details')}</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5 icon-arrow"></i>
             </a>
@@ -738,16 +729,16 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
               var slug = card.getAttribute('data-product');
               var f = files.filter(function (x) { return (x.product || '') === slug; })[0];
               if (!f) return;
-              var btn = card.querySelector('button[disabled]');
-              if (!btn) return;
+              var slot = card.querySelector('[data-slot="state"]');
+              if (!slot) return;
               var a = document.createElement('a');
               a.href = 'downloads/' + encodeURIComponent(f.name);
               a.setAttribute('download', f.name);
-              a.className = 'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold btn-primary';
+              a.className = 'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold btn-glass';
               a.setAttribute('aria-label', f.name);
               a.innerHTML = '<i data-lucide="download" class="w-3.5 h-3.5"></i><span></span>';
               a.querySelector('span').textContent = f.name + (f.size ? ' \u00b7 ' + (f.size / 1048576).toFixed(1) + ' MB' : '');
-              btn.replaceWith(a);
+              slot.replaceWith(a);
               refreshIcons(card);
             });
           })

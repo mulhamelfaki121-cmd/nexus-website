@@ -1,0 +1,338 @@
+/* ==========================================================================
+   ROOT Software — light cosmetic layer
+   Loaded after site.css on every page. Structure, sections and copy are
+   untouched: type scale, colour roles, liquid-glass surfaces, nav fit,
+   Arabic text settings, light/dark elevation.
+
+   1. tokens          2. type scale      3. Arabic text
+   4. navigation      5. liquid glass    6. buttons
+   7. states          8. light / dark    9. performance
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------------------------------------------------- */
+:root {
+  --ok: #34D399;
+  --warn: #F5A623;
+  --bad: #F87171;
+
+  /* glass, dark */
+  --gl-bg-a: rgba(20, 40, 70, 0.58);
+  --gl-bg-b: rgba(6, 18, 36, 0.52);
+  --gl-brd: rgba(139, 234, 255, 0.17);
+  --gl-hi: rgba(234, 248, 255, 0.22);
+  --gl-lo: rgba(0, 0, 0, 0.35);
+  --gl-shadow: 0 22px 54px -24px rgba(2, 6, 16, 0.85), 0 2px 10px -6px rgba(0, 0, 0, 0.6);
+  --gl-blur: 24px;
+  --gl-radius: 20px;
+}
+
+html[data-theme="light"] {
+  --ok: #0E7A52;
+  --warn: #9A6400;
+  --bad: #B3341F;
+
+  --gl-bg-a: rgba(255, 255, 255, 0.72);
+  --gl-bg-b: rgba(244, 249, 255, 0.62);
+  --gl-brd: rgba(11, 60, 110, 0.13);
+  --gl-hi: rgba(255, 255, 255, 0.95);
+  --gl-lo: rgba(11, 40, 80, 0.06);
+  --gl-shadow: 0 20px 46px -26px rgba(11, 40, 80, 0.34), 0 2px 8px -6px rgba(11, 40, 80, 0.16);
+}
+
+/* ---------- 2. Type scale: six steps ------------------------------------ */
+/* display 60 · section 34 · title 18 · lead 17 · body 15 · small 13 · label 11 */
+h1 {
+  font-size: clamp(34px, 4.4vw, 64px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.03em !important;
+  font-weight: 700 !important;
+}
+h2 {
+  font-size: clamp(26px, 2.4vw, 34px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 700 !important;
+}
+h3 {
+  font-size: 18px !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.01em !important;
+}
+p[data-i18n="hero.sub"] {
+  font-size: clamp(15px, 1.3vw, 17px) !important;
+  line-height: 1.65 !important;
+  max-width: 34ch;
+}
+
+/* ---------- 3. Arabic text ---------------------------------------------- */
+[dir="rtl"] * { text-transform: none !important; }
+
+[dir="rtl"] p,
+[dir="rtl"] li,
+[dir="rtl"] .text-softsilver,
+[dir="rtl"] .text-glasswhite\/90 {
+  font-weight: 400 !important;
+  line-height: 1.85 !important;
+  letter-spacing: 0 !important;
+}
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 { line-height: 1.4 !important; }
+
+/* ---------- 4. Navigation: one row at 1440 ------------------------------ */
+.glass-nav a,
+.glass-nav button,
+.glass-nav span { white-space: nowrap; }
+
+@media (max-width: 1536px) {
+  .glass-nav ul { gap: 0.9rem !important; margin-inline: 0.7rem !important; }
+  .glass-nav ul a { font-size: 0.8rem !important; letter-spacing: -0.005em; }
+  .glass-nav { gap: 0.5rem !important; }
+  /* the motion toggle keeps its icon and tooltip; its text label is what costs the row its room */
+  .glass-nav #motion-toggle-label { display: none !important; }
+  .glass-nav #motion-toggle-btn { padding-inline: 0.6rem !important; }
+  .glass-nav > a > img { height: 2rem !important; }
+}
+
+/* ---------- 5. Liquid glass: one surface language ----------------------- */
+.glass-panel,
+.glass-nav {
+  background:
+    linear-gradient(180deg, var(--gl-hi) 0%, transparent 14%),
+    linear-gradient(160deg, var(--gl-bg-a) 0%, var(--gl-bg-b) 100%) !important;
+  border: 1px solid var(--gl-brd) !important;
+  backdrop-filter: blur(var(--gl-blur)) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(165%) !important;
+  box-shadow:
+    inset 0 1px 0 var(--gl-hi),
+    inset 0 -1px 0 var(--gl-lo),
+    var(--gl-shadow) !important;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    background 0.35s ease !important;
+}
+
+/* softer corners on cards and the nav capsule */
+.glass-panel.rounded-2xl { border-radius: var(--gl-radius) !important; }
+.glass-nav { border-radius: 22px !important; }
+
+/* the moving sheen: a single specular pass on hover, nothing at rest */
+.glass-panel,
+.glass-nav { position: relative; overflow: hidden; }
+
+.glass-panel::after,
+.glass-nav::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.16) 47%,
+    rgba(139, 234, 255, 0.10) 52%,
+    transparent 62%
+  );
+  opacity: 0;
+  transform: translateX(-28%);
+  transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-panel:hover::after,
+.glass-nav:hover::after { opacity: 1; transform: translateX(28%); }
+
+html[data-theme="light"] .glass-panel::after,
+html[data-theme="light"] .glass-nav::after {
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.75) 47%,
+    rgba(11, 107, 213, 0.10) 52%,
+    transparent 62%
+  );
+}
+
+.glass-panel:hover,
+.glass-nav:hover { border-color: rgba(139, 234, 255, 0.30) !important; }
+html[data-theme="light"] .glass-panel:hover,
+html[data-theme="light"] .glass-nav:hover { border-color: rgba(11, 107, 213, 0.30) !important; }
+
+/* ---------- 6. Buttons: same glass depth, ROOT blue stays the action ---- */
+.btn-primary,
+.btn-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease, background 0.28s ease, border-color 0.28s ease !important;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #2F8CFF 0%, #0B6BFF 52%, #0753D2 100%) !important;
+  border: 1px solid rgba(139, 234, 255, 0.34) !important;
+  color: #F4F8FF !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    inset 0 -1px 0 rgba(3, 20, 48, 0.35),
+    0 12px 26px -12px rgba(11, 107, 255, 0.65) !important;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.50),
+    inset 0 -1px 0 rgba(3, 20, 48, 0.35),
+    0 18px 34px -14px rgba(11, 107, 255, 0.72) !important;
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.994);
+  filter: brightness(0.97);
+}
+
+.btn-glass {
+  background:
+    linear-gradient(180deg, var(--gl-hi) 0%, transparent 16%),
+    linear-gradient(180deg, var(--gl-bg-a), var(--gl-bg-b)) !important;
+  border: 1px solid var(--gl-brd) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  box-shadow: inset 0 1px 0 var(--gl-hi), var(--gl-shadow) !important;
+  color: var(--text-glass, #EAF8FF);
+}
+html[data-theme="light"] .btn-glass { color: #0B1B33; }
+.btn-glass:hover { transform: translateY(-1px); }
+
+/* the press/hover highlight shared by both button kinds */
+.btn-primary::after,
+.btn-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.26) 50%, transparent 60%);
+  opacity: 0;
+  transform: translateX(-30%);
+  transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover::after,
+.btn-glass:hover::after { opacity: 1; transform: translateX(30%); }
+
+/* ---------- 7. States ---------------------------------------------------- */
+/* "coming soon" is a text state, never a disabled control */
+.dl-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--warn);
+  padding-block: 4px;
+}
+.dl-state::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.dl-state--ok { color: var(--ok); }
+
+/* ---------- 8. Light / dark elevation ------------------------------------ */
+html[data-theme="light"] .glass-divider {
+  background: linear-gradient(90deg, transparent, rgba(11, 60, 110, 0.16), transparent);
+}
+html[data-theme="light"] body {
+  background:
+    radial-gradient(900px 600px at 50% -10%, #FFFFFF 0%, #F1F6FC 55%, #E9F0F9 100%);
+}
+
+/* ---------- 9. Performance / fallbacks ----------------------------------- */
+@media (max-width: 768px) {
+  :root { --gl-blur: 14px; }
+  .glass-panel,
+  .glass-nav,
+  .btn-glass { backdrop-filter: blur(var(--gl-blur)) saturate(140%) !important; -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(140%) !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel, .glass-nav, .btn-glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .glass-panel, .glass-nav { background: #0A1A2E !important; }
+  html[data-theme="light"] .glass-panel,
+  html[data-theme="light"] .glass-nav { background: #FFFFFF !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-panel::after,
+  .glass-nav::after,
+  .btn-primary::after,
+  .btn-glass::after { display: none !important; }
+  .glass-panel, .glass-nav, .btn-primary, .btn-glass { transition: none !important; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel, .glass-nav { background: #0A1A2E !important; }
+  html[data-theme="light"] .glass-panel,
+  html[data-theme="light"] .glass-nav { background: #FFFFFF !important; }
+}
+
+/* ---------- 10. Product pages (pg-*): same glass language, same tokens ---- */
+/* dark first; the page's own light-mode parity block keeps light mode intact */
+html:not([data-theme="light"]) .pg-card {
+  border: 1px solid rgba(139, 234, 255, 0.20) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 18%),
+    linear-gradient(158deg, rgba(26, 56, 96, 0.60), rgba(10, 28, 54, 0.52) 55%, rgba(6, 18, 38, 0.62)) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 26px 54px -28px rgba(0, 0, 0, 0.72) !important;
+  border-radius: 20px !important;
+}
+html:not([data-theme="light"]) .pg-nav {
+  background: linear-gradient(180deg, rgba(10, 26, 48, 0.72), rgba(6, 16, 34, 0.62)) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  border-bottom: 1px solid rgba(139, 234, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+html:not([data-theme="light"]) .pg-btn:not(.pg-primary) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)) !important;
+  border: 1px solid rgba(139, 234, 255, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px -18px rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+}
+html:not([data-theme="light"]) .pg-btn:not(.pg-primary):hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05)) !important;
+  border-color: rgba(139, 234, 255, 0.40) !important;
+}
+.pg-btn, .pg-primary { border-radius: 13px !important; }
+.pg-primary {
+  background: linear-gradient(180deg, #2F8CFF 0%, #0B6BFF 52%, #0753D2 100%) !important;
+  border: 1px solid rgba(139, 234, 255, 0.34) !important;
+  color: #F4F8FF !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    inset 0 -1px 0 rgba(3, 20, 48, 0.35),
+    0 12px 26px -12px rgba(11, 107, 255, 0.65) !important;
+}
+.pg-primary:hover { filter: brightness(1.05); }
+html[data-theme="light"] .pg-primary {
+  background: linear-gradient(180deg, #2F8CFF 0%, #0B6BFF 52%, #0753D2 100%) !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="light"] .pg-btn, html[data-theme="light"] .pg-primary { border-radius: 13px !important; }
+
+@media (max-width: 640px) {
+  html:not([data-theme="light"]) .pg-card,
+  html:not([data-theme="light"]) .pg-nav,
+  html:not([data-theme="light"]) .pg-btn { backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:not([data-theme="light"]) .pg-card { background: #0A1A2E !important; }
+  html:not([data-theme="light"]) .pg-nav { background: #071427 !important; }
+}
