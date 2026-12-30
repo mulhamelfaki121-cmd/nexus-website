@@ -28,7 +28,7 @@
 
 html[data-theme="light"] {
   --ok: #0E7A52;
-  --warn: #9A6400;
+  --warn: #7A4F00;
   --bad: #B3341F;
 
   --gl-bg-a: rgba(255, 255, 255, 0.72);
@@ -241,12 +241,13 @@ html[data-theme="light"] .btn-glass { color: #0B1B33; }
 .dl-state--ok { color: var(--ok); }
 
 /* ---------- 8. Light / dark elevation ------------------------------------ */
+/* the hero card's specular caption sits on near-white glass in light mode */
+html[data-theme="light"] .character-plate > .absolute.top-3 {
+  color: #56789E !important;
+}
+
 html[data-theme="light"] .glass-divider {
   background: linear-gradient(90deg, transparent, rgba(11, 60, 110, 0.16), transparent);
-}
-html[data-theme="light"] body {
-  background:
-    radial-gradient(900px 600px at 50% -10%, #FFFFFF 0%, #F1F6FC 55%, #E9F0F9 100%);
 }
 
 /* ---------- 9. Performance / fallbacks ----------------------------------- */
