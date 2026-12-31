@@ -20,19 +20,32 @@ html[data-theme="light"] .ui-spec::after {
               rgba(10, 99, 200, 0.10), transparent 62%);
 }
 
-.ui-limit { display: flex; align-items: center; flex-wrap: wrap; }
-.ui-limit span { white-space: pre; }
-.ui-limit number-flow-react { font-variant-numeric: tabular-nums; }
-
-.ui-lg-host {
-  position: absolute;
-  inset: 0;
-  border-radius: 18px;
+/* Rolling digits: one window per digit over a column of 0-9.
+   The strip itself is a flex box in the page's own CSS, so the whole line is
+   wrapped in one inline span: text nodes left loose would become flex items and
+   lose the spaces between words. */
+.ui-strip { display: inline; }
+.ui-num { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }
+.ui-d {
+  display: inline-block;
+  height: 1em;
+  line-height: 1em;
   overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+  vertical-align: bottom;
+  width: 0.6em;
+  text-align: center;
 }
-.pg-tier > *:not(.ui-lg-host) { position: relative; z-index: 1; }
+.ui-col {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ui-col > span { height: 1em; line-height: 1em; display: block; }
+.ui-sep { white-space: pre; }
+
+.reduced-motion .ui-col { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .ui-col { transition: none !important; } }
 
 .reduced-motion .ui-spec::after { display: none; }
 @media (prefers-reduced-motion: reduce) { .ui-spec::after { display: none; } }
