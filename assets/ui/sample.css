@@ -1,0 +1,38 @@
+/* NEXUS site — motion sample (branch sample/ui-motion).
+   Adds a pointer specular highlight and the host boxes the React island needs.
+   No existing rule is changed here; everything is additive. */
+
+.ui-spec { position: relative; isolation: isolate; }
+.ui-spec::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%),
+              rgba(139, 234, 255, 0.16), transparent 62%);
+  opacity: var(--mo, 0);
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+html[data-theme="light"] .ui-spec::after {
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%),
+              rgba(10, 99, 200, 0.10), transparent 62%);
+}
+
+.ui-limit { display: flex; align-items: center; flex-wrap: wrap; }
+.ui-limit span { white-space: pre; }
+.ui-limit number-flow-react { font-variant-numeric: tabular-nums; }
+
+.ui-lg-host {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.pg-tier > *:not(.ui-lg-host) { position: relative; z-index: 1; }
+
+.reduced-motion .ui-spec::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .ui-spec::after { display: none; } }
