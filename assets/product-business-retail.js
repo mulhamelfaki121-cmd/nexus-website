@@ -89,6 +89,30 @@ document.getElementById('lang-btn').addEventListener('click', () => {
 });
 
 /* ---- tiers ---- */
+const PRICING = {
+  lite: {SA:[1900,1520,'ريال','SAR'], EG:[10900,8720,'جنيه','EGP'], SD:[300,240,'دولار','USD']},
+  pro:  {SA:[3900,3120,'ريال','SAR'], EG:[16900,13520,'جنيه','EGP'], SD:[480,384,'دولار','USD']},
+  max:  {SA:[6900,5520,'ريال','SAR'], EG:[24900,19920,'جنيه','EGP'], SD:[700,560,'دولار','USD']},
+};
+function priceHtml(key) {
+  const ar = lang() === 'ar';
+  const rows = PRICING[key] || {};
+  const label = ar ? 'سنوي، غير شامل الضريبة' : 'Annual, excluding tax';
+  const countries = ar ? {SA:'السعودية', EG:'مصر', SD:'السودان'} : {SA:'Saudi Arabia', EG:'Egypt', SD:'Sudan'};
+  const off = ar ? 'خصم 20٪' : '20% off';
+  return '<div class="pg-price" style="margin-top:10px;line-height:1.7">' +
+    '<div style="font-size:12px;opacity:.75">' + label + ' · ' + off + '</div>' +
+    Object.keys(rows).map(k => {
+      const [was, now, curAr, curEn] = rows[k];
+      const cur = ar ? curAr : curEn;
+      const f = n => Number(n).toLocaleString('en-US');
+      return '<div><b>' + countries[k] + ':</b> <s style="opacity:.6">' + f(was) + '</s> ' +
+        '<b style="font-size:1.05em">' + f(now) + '</b> ' + cur + '</div>';
+    }).join('') +
+    '<div style="font-size:12px;opacity:.75;margin-top:4px">' +
+      (ar ? 'الفرع الإضافي: 1200 ريال · 3500 جنيه · 150 دولاراً' : 'Extra branch: SAR 1,200 · EGP 3,500 · USD 150') +
+    '</div></div>';
+}
 function renderTiers() {
   const grid = document.getElementById('tier-grid');
   grid.innerHTML = '';
@@ -98,7 +122,7 @@ function renderTiers() {
     card.className = 'pg-card pg-tier';
     const bullets = (tier[lang()] || tier.en).map((x) => '<li><span>' + x + '</span></li>').join('');
     const lim = tier.limit ? '<div class="pg-package-value" style="margin-top:12px">' + (tier.limit[lang()] || tier.limit.en) + '</div>' : '';
-    card.innerHTML = '<h3>' + t('tiers.' + key) + '</h3>' + lim + '<ul>' + bullets + '</ul>' +
+    card.innerHTML = '<h3>' + t('tiers.' + key) + '</h3>' + lim + priceHtml(key) + '<ul>' + bullets + '</ul>' +
       '<button type="button" class="pg-btn pg-primary" data-order-tier="' + key + '">' + t('tiers.cta') + '</button>';
     grid.appendChild(card);
   });
