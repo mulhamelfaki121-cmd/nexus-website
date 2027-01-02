@@ -44,6 +44,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'hero.chip3': 'Scalable Architecture',
         'hero.bubble': 'Welcome to ROOT Software',
         'products.details': 'Product details',
+        'products.try': 'Try the system',
         'hero.online': 'Online',
         'hero.tp1label': 'Architecture',
         'hero.tp1value': 'Unified Systems',
@@ -189,6 +190,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
         'hero.chip3': 'بنية قابلة للتوسّع',
         'hero.bubble': 'مرحباً بك في ROOT Software',
         'products.details': 'تفاصيل المنتج',
+        'products.try': 'جرّب النظام',
         'hero.online': 'متصل',
         'hero.tp1label': 'البنية',
         'hero.tp1value': 'أنظمة موحّدة',
@@ -366,6 +368,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
     const PRODUCTS = [
       {
         id: 'retail', icon: 'store',
+        demo: 'https://nexus-demo-shop.rafiq-1eef2e.workers.dev',
         name: { en: 'Nexus Retail', ar: 'Nexus Retail' },
         desc: {
           en: 'A complete point-of-sale and store system for shops, cafés and small businesses. It handles sales, stock, purchases and the daily cash box, so the owner knows exactly what came in and what went out.',
@@ -379,6 +382,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'companies', icon: 'building-2',
+        demo: 'https://nexus-companies-demo.rafiq-1eef2e.workers.dev',
         name: { en: 'Nexus Companies', ar: 'Nexus Companies' },
         desc: {
           en: 'A management system for trading and service companies: accounts, sales, purchases, warehouses and staff in one place. Made for companies that have outgrown spreadsheets and paper registers.',
@@ -392,6 +396,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
       },
       {
         id: 'hotel', icon: 'hotel',
+        demo: 'https://nexus-hotel-demo.rafiq-1eef2e.workers.dev',
         name: { en: 'Nexus Hotel', ar: 'Nexus Hotel' },
         desc: {
           en: 'A system for hotels and furnished apartments: reservations, check-in and check-out, rooms, guests and bills. Room status and the night\'s income stay clear without paper registers.',
@@ -682,6 +687,7 @@ window.LUCIDE_ICONS = {"arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-glasswhite leading-snug mb-3 break-words">${L(product.name)}</h3>
                 <p class="text-sm sm:text-base text-softsilver leading-relaxed">${L(product.desc)}</p>
+                ${product.demo ? `<a href="${product.demo}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold btn-glass"><i data-lucide="monitor-play" class="w-3.5 h-3.5"></i><span>${t('products.try')}</span></a>` : ''}
               </div>
               ${single ? '' : `<div class="lg:col-span-7 flex flex-col justify-center gap-2.5">
                 ${packageRows}
